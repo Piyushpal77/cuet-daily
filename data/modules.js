@@ -2,6 +2,1392 @@
 // Newest day appears first. Automatically updated daily at 7:00 AM IST.
 window.CUET_MODULES = [
   {
+    "date": "2026-12-05",
+    "displayDate": "5 Dec 2026",
+    "theme": "World Soil Day, Indian Navy Day, RBI MPC 6% Repo & 7.5% GDP, India Enters High HDI, SVANidhi Awards & Quantum-Safe Roadmap",
+    "currentAffairs": [
+      {
+        "id": "ca-20261205-1",
+        "category": "Important Days",
+        "title": "World Soil Day & International Volunteer Day Observed on 5 December",
+        "summary": "December 5 is observed globally as both World Soil Day (led by FAO) to highlight healthy soil ecosystems and International Volunteer Day (UN) to honor volunteers worldwide.",
+        "keyPoints": [
+          "World Soil Day was recommended by the International Union of Soil Sciences (IUSS) in 2002 and officially designated by the UN General Assembly in December 2013 (first celebrated on 5 Dec 2014).",
+          "December 5 was chosen to honor the birthday of Thailand's late King Bhumibol Adulyadej, a key proponent of soil conservation.",
+          "India's Soil Health Card Scheme (launched in 2015 from Suratgarh, Rajasthan) helps farmers assess 12 soil parameters including N, P, K, pH, and organic carbon."
+        ],
+        "examTip": "Remember: World Soil Day = 5 December (FAO); India's Soil Health Card Scheme was launched in 2015 in Suratgarh, Rajasthan."
+      },
+      {
+        "id": "ca-20261205-2",
+        "category": "Important Days",
+        "title": "Indian Navy Day 2026 Celebrated on 4 December (Operation Trident)",
+        "summary": "India celebrated Navy Day on December 4 to commemorate the Indian Navy's decisive missile boat strike on Karachi harbour during the 1971 Indo-Pakistan War.",
+        "keyPoints": [
+          "Operation Trident (night of 4–5 December 1971) saw Indian Osa-class missile boats (INS Nipat, INS Nirghat, INS Veer) sink Pakistani naval vessels and ignite Karachi's oil storage tanks.",
+          "It marked the first use of anti-ship missiles (Styx) in combat in the South Asian region, followed by Operation Python on 8–9 December 1971.",
+          "The Indian Navy's motto is 'Sam No Varunah' (May the Lord of the Water be auspicious unto us)."
+        ],
+        "examTip": "Match correctly: Navy Day = 4 Dec (Operation Trident, 1971); Armed Forces Flag Day = 7 Dec; Vijay Diwas = 16 Dec."
+      },
+      {
+        "id": "ca-20261205-3",
+        "category": "Important Days",
+        "title": "National Pollution Control Day (2 Dec) & International Day of Persons with Disabilities (3 Dec)",
+        "summary": "Early December observances highlight industrial safety following the 1984 Bhopal Gas Tragedy and inclusive rights for persons with disabilities.",
+        "keyPoints": [
+          "National Pollution Control Day (2 Dec) commemorates the victims of the 1984 Bhopal Gas Tragedy caused by the leakage of Methyl Isocyanate (MIC) gas from the Union Carbide plant.",
+          "December 2 is also the International Day for the Abolition of Slavery.",
+          "International Day of Persons with Disabilities (3 Dec) aligns in India with the Rights of Persons with Disabilities (RPwD) Act, 2016 (which expanded recognized disabilities from 7 to 21) and the Sugamya Bharat Abhiyan."
+        ],
+        "examTip": "Methyl Isocyanate (MIC) is one of the most frequently tested facts in CUET General Science & Environment."
+      },
+      {
+        "id": "ca-20261205-4",
+        "category": "Important Days",
+        "title": "World AIDS Day (1 Dec) & Mahaparinirvan Diwas (6 Dec)",
+        "summary": "December opens with global HIV/AIDS awareness on 1 December and pays tribute to Dr. B.R. Ambedkar on Mahaparinirvan Diwas (6 December).",
+        "keyPoints": [
+          "World AIDS Day (1 Dec), initiated by WHO in 1988, was the first-ever global health day; its symbol is the Red Ribbon.",
+          "Mahaparinirvan Diwas (6 Dec) marks the death anniversary of Bharat Ratna Dr. Bhimrao Ramji Ambedkar (1891–1956), Chairman of the Drafting Committee of the Indian Constitution.",
+          "Dr. Ambedkar's memorial, Chaitya Bhoomi, is located at Dadar in Mumbai; he was posthumously awarded the Bharat Ratna in 1990."
+        ],
+        "examTip": "Know both dates: Ambedkar Jayanti = 14 April; Mahaparinirvan Diwas = 6 December; Constitution Day = 26 November."
+      },
+      {
+        "id": "ca-20261205-5",
+        "category": "Economy & Banking",
+        "title": "RBI MPC Hikes Repo Rate to 6% & Upgrades FY27 GDP Forecast to 7.5%",
+        "summary": "In its early December 2026 policy review, the RBI Monetary Policy Committee (MPC) raised the policy repo rate to 6% under a calibrated tightening stance while revising FY27 real GDP growth upward to 7.5%.",
+        "keyPoints": [
+          "The RBI upgraded India's FY27 real GDP growth projection from 7.1% to 7.5%, citing strong domestic demand and resilience against global headwinds.",
+          "The Repo Rate is the rate at which the RBI lends short-term funds to commercial banks against government securities; raising it helps anchor inflation.",
+          "The Monetary Policy Committee (MPC) is a statutory 6-member body (Section 45ZB of the RBI Act, 1934) with 3 RBI officials (chaired by the Governor) and 3 Central Government nominees."
+        ],
+        "examTip": "CUET loves RBI basics: Repo Rate hike = dearer borrowing = inflation control; MPC has 6 members with Governor holding the casting vote."
+      },
+      {
+        "id": "ca-20261205-6",
+        "category": "Economy & Banking",
+        "title": "RBI Digital Payments Index (DPI) Advances to 536.85",
+        "summary": "The Reserve Bank of India's Digital Payments Index (RBI-DPI) rose to 536.85 for March 2026 (up from 516.76 previously), reflecting rapid nationwide digital payment deepening.",
+        "keyPoints": [
+          "RBI-DPI was constructed with March 2018 as the base period (Index = 100) and is published semi-annually (for March and September).",
+          "It measures digitization across 5 broad parameters: Payment Enablers (25%), Payment Infrastructure – Demand-side (10%), Payment Infrastructure – Supply-side (15%), Payment Performance (45%), and Consumer Centricity (5%).",
+          "UPI, RuPay, FASTag, and Bharat Bill Payment System (BBPS) remain the primary engines of India's digital payment surge."
+        ],
+        "examTip": "Base year of RBI-DPI = March 2018 (100); highest weightage parameter = Payment Performance (45%)."
+      },
+      {
+        "id": "ca-20261205-7",
+        "category": "Economy & Banking",
+        "title": "Standardized Economic Model for Account Aggregator Network Effective 1 Dec 2026",
+        "summary": "A standardized common economic model for India's Account Aggregator (AA) ecosystem took effect on December 1, 2026, streamlining consent-based financial data sharing.",
+        "keyPoints": [
+          "Account Aggregators are RBI-regulated NBFC-AA entities that enable secure, encrypted, consent-based sharing of financial data between Financial Information Providers (FIPs) and Financial Information Users (FIUs).",
+          "AAs are 'data blind'—they cannot read, store, or resell customer financial data.",
+          "The standardized fee and pricing model reduces friction for MSMEs and retail borrowers seeking instant digital credit."
+        ],
+        "examTip": "Account Aggregators are regulated by the RBI as NBFC-AA and form the data-empowerment layer of India Stack (DEPA)."
+      },
+      {
+        "id": "ca-20261205-8",
+        "category": "Economy & Banking",
+        "title": "RB-IOS 2025–26 Annual Report & Q2 FY27 Current Account Deficit (CAD)",
+        "summary": "RBI's Integrated Ombudsman Scheme report showed complaints rose 24.14% to 367,855, while India's Q2 FY27 Current Account Deficit widened to USD 19.2 billion (~2% of GDP).",
+        "keyPoints": [
+          "The Reserve Bank – Integrated Ombudsman Scheme (RB-IOS), launched in November 2021, unified three earlier ombudsman schemes under a 'One Nation One Ombudsman' approach.",
+          "India's CAD in Q2 FY27 stood at USD 19.2 billion (approx. 2% of GDP), compared to USD 18.8 billion in the prior year.",
+          "To deepen forex market liquidity, the RBI also permitted domestic oil refiners to purchase 50% of their US dollar requirements directly from the open market."
+        ],
+        "examTip": "Current Account Deficit (CAD) occurs when a country's total imports of goods, services, and transfers exceed its exports."
+      },
+      {
+        "id": "ca-20261205-9",
+        "category": "International & Indices",
+        "title": "India Enters UNDP 'High Human Development' Category for the First Time (HDI 2026)",
+        "summary": "In the latest UNDP Human Development Report 2026, India crossed the 0.700 threshold for the first time, entering the 'High Human Development' tier at rank 127 out of 193 countries.",
+        "keyPoints": [
+          "India's HDI value reached 0.700 (High Human Development bracket is 0.700–0.799), driven by gains in life expectancy, schooling, and digital public infrastructure.",
+          "HDI was developed in 1990 by Pakistani economist Mahbub ul Haq and Nobel Laureate Amartya Sen, and is published annually by UNDP.",
+          "It aggregates 3 dimensions: Health (life expectancy at birth), Education (mean & expected years of schooling), and Standard of Living (GNI per capita in PPP terms)."
+        ],
+        "examTip": "High-probability CUET question: HDI is published by UNDP; India's 2026 HDI = 0.700 (Rank 127/193, High Human Development)."
+      },
+      {
+        "id": "ca-20261205-10",
+        "category": "International & Indices",
+        "title": "India's 2026 Global Rankings: Innovation (38th), Firepower (4th) & Henley Passport",
+        "summary": "India consolidated its global standing in 2026 across key indices, ranking 38th in the Global Innovation Index and 4th in the Global Firepower Index.",
+        "keyPoints": [
+          "Global Innovation Index (GII): Published by the World Intellectual Property Organization (WIPO, HQ: Geneva); India holds 38th rank globally and leads the Central & Southern Asia region.",
+          "Global Firepower Index: India ranks 4th worldwide for conventional military capability (after USA, Russia, and China).",
+          "Henley Passport Index: Based on IATA data, India ranks in the 77th–81st bracket with visa-free or visa-on-arrival access to over 50 destinations."
+        ],
+        "examTip": "Match index to publisher: Global Innovation Index → WIPO; HDI → UNDP; Henley Passport Index → Henley & Partners (IATA data)."
+      },
+      {
+        "id": "ca-20261205-11",
+        "category": "Government Schemes",
+        "title": "10th of Every Month Declared 'Nasha Mukti Sankalp Diwas' by MoSJE",
+        "summary": "Marking 6 years of the Nasha Mukt Bharat Abhiyaan (NMBA), the Ministry of Social Justice and Empowerment announced that the 10th of every month will be observed as Nasha Mukti Sankalp Diwas.",
+        "keyPoints": [
+          "Nasha Mukt Bharat Abhiyaan (NMBA) was launched on 15 August 2020 by the Ministry of Social Justice and Empowerment (MoSJE).",
+          "The campaign focuses on community outreach, youth and higher-education engagement, treatment facilities, and supply-side coordination with the Narcotics Control Bureau (NCB).",
+          "The new monthly observance institutionalizes pledge drives, awareness rallies, and school/college counseling nationwide."
+        ],
+        "examTip": "Nasha Mukt Bharat Abhiyaan → Ministry of Social Justice & Empowerment (launched 15 Aug 2020); Sankalp Diwas = 10th of every month."
+      },
+      {
+        "id": "ca-20261205-12",
+        "category": "Government Schemes",
+        "title": "Union Cabinet Approves Mobile Phone Manufacturing Scheme (MPMS) & ISM 2.0",
+        "summary": "The Union Cabinet cleared the Mobile Phone Manufacturing Scheme (MPMS) and India Semiconductor Mission (ISM) 2.0 to strengthen domestic electronics and chip-design ecosystems.",
+        "keyPoints": [
+          "MPMS aims to boost domestic value addition, component localization, and export competitiveness in mobile handsets and sub-assemblies.",
+          "ISM 2.0 builds on the original India Semiconductor Mission (2021) to support wafer fabrication, OSAT/ATMP packaging, display fabs, and full-stack chip design.",
+          "Both initiatives align with the 'Make in India' and 'Aatmanirbhar Bharat' manufacturing push under MeitY."
+        ],
+        "examTip": "Nodal ministry for India Semiconductor Mission (ISM) & electronics manufacturing schemes = Ministry of Electronics and Information Technology (MeitY)."
+      },
+      {
+        "id": "ca-20261205-13",
+        "category": "Government Schemes",
+        "title": "National Investment Policy for Urea (NIPU) & Capital Goods Manufacturing Push",
+        "summary": "The Central Government approved major brownfield urea projects under NIPU and specialized financial incentive packages for construction and infrastructure equipment.",
+        "keyPoints": [
+          "NIPU targets domestic self-sufficiency in urea production, curbing import dependence and stabilizing fertilizer subsidies.",
+          "India has also promoted Nano Urea (developed by IFFCO) and Neem-Coated Urea to curb diversion and boost nitrogen use efficiency.",
+          "Parallel incentives for heavy construction and infrastructure equipment aim to cut capital-goods imports and strengthen domestic supply chains."
+        ],
+        "examTip": "Remember: Nano Urea was developed by IFFCO (Indian Farmers Fertiliser Cooperative) at Kalol, Gujarat."
+      },
+      {
+        "id": "ca-20261205-14",
+        "category": "National & Heritage",
+        "title": "South Coast Railway (SCoR) Operationalized as India's 18th Railway Zone",
+        "summary": "The South Coast Railway (SCoR) zone has been officially operationalized as India's 18th railway zone, with its headquarters in Visakhapatnam, Andhra Pradesh.",
+        "keyPoints": [
+          "SCoR comprises divisions including Vijayawada, Guntur, Guntakal, and a reorganized Waltair/Visakhapatnam division.",
+          "With SCoR operational, Indian Railways now has 18 functional zones (plus Kolkata Metro counted among the 18/19 administrative units).",
+          "Additionally, the Logistics Port Performance Index (LPPI) under the 'Sagar Aankalan' framework tracks efficiency across India's major and non-major ports."
+        ],
+        "examTip": "HQ of India's 18th Railway Zone (South Coast Railway) = Visakhapatnam, Andhra Pradesh."
+      },
+      {
+        "id": "ca-20261205-15",
+        "category": "National & Heritage",
+        "title": "Chenab-Beas Link Tunnel Approved & NFHS-6 Public Health Insights",
+        "summary": "Major national developments include approval of the Chenab-Beas Link Tunnel in Himachal Pradesh and updated NFHS-6 indicators highlighting declines in child stunting.",
+        "keyPoints": [
+          "The Chenab-Beas Link Tunnel in Himachal Pradesh will optimize inter-basin water transfer and hydropower potential across the Indus river system tributaries.",
+          "Under the Indus Waters Treaty (1960), Beas is an Eastern river (India has unrestricted use) while Chenab is a Western river (India has permitted non-consumptive/hydro uses).",
+          "National Family Health Survey (NFHS) updates highlight targeted improvements in child nutrition, such as child stunting declining to 36.8% in Meghalaya."
+        ],
+        "examTip": "Indus Waters Treaty (1960, brokered by World Bank): Eastern rivers (Ravi, Beas, Sutlej) → India; Western rivers (Indus, Jhelum, Chenab) → Pakistan."
+      },
+      {
+        "id": "ca-20261205-16",
+        "category": "Science & Space",
+        "title": "DST Releases National Quantum-Safe Roadmap for Post-Quantum Cryptography (PQC)",
+        "summary": "The Department of Science and Technology (DST) unveiled a strategic roadmap urging banking, defence, telecom, and energy sectors to migrate to Post-Quantum Cryptography (PQC).",
+        "keyPoints": [
+          "Large-scale fault-tolerant quantum computers running Shor's Algorithm could break current public-key encryption (RSA, ECC)—a milestone termed 'Q-Day'.",
+          "Post-Quantum Cryptography (PQC) uses quantum-resistant mathematical algorithms (such as lattice-based cryptography) that run on classical computers.",
+          "This complements India's ₹6,003.65 crore National Quantum Mission (NQM, 2023–2031) managed by DST."
+        ],
+        "examTip": "Shor's Algorithm threatens RSA/ECC encryption; India's National Quantum Mission runs from 2023 to 2031 under DST."
+      },
+      {
+        "id": "ca-20261205-17",
+        "category": "Science & Space",
+        "title": "ISRO's GSLV-F17 (EOS-05) & GSLV-F18 (NVS-03) Strengthen Earth Observation & NavIC",
+        "summary": "ISRO bolstered India's geosynchronous imaging and indigenous navigation capabilities via GSLV-F17/EOS-05 (GISAT-1A) and GSLV-F18/NVS-03 as India's space economy targets $40–45 billion.",
+        "keyPoints": [
+          "EOS-05 (GISAT-1A) provides near real-time high-resolution imaging from Geosynchronous Orbit for disaster monitoring, agriculture, and border surveillance.",
+          "NVS-03 is a second-generation navigation satellite supporting India's indigenous NavIC (Navigation with Indian Constellation) regional system with an indigenous Rubidium atomic clock.",
+          "Private participation via IN-SPACe has scaled India's space startup ecosystem to 400–500 companies."
+        ],
+        "examTip": "NavIC (IRNSS) covers India and a 1,500 km region around its borders; IN-SPACe is the single-window nodal agency for private space players."
+      },
+      {
+        "id": "ca-20261205-18",
+        "category": "Science & Space",
+        "title": "Chandrayaan-2 DFSAR Finds Lunar Water Ice & New Lizard Species 'Mesalina bishnoi' Discovered",
+        "summary": "Chandrayaan-2's DFSAR radar revealed strong evidence of subsurface water ice near the Moon's Faustini Crater, while scientists described a new desert lizard species, Mesalina bishnoi, from Rajasthan.",
+        "keyPoints": [
+          "Chandrayaan-2's Dual Frequency Synthetic Aperture Radar (DFSAR) operates in L-band and S-band, enabling deep subsurface detection near the Moon's permanently shadowed south polar craters.",
+          "Mesalina bishnoi was discovered in the semi-desert habitat near Gajner in Bikaner, Rajasthan—marking the first confirmed record of the genus Mesalina in India.",
+          "The species name honors the Bishnoi community of Rajasthan, renowned for centuries of wildlife and environmental conservation."
+        ],
+        "examTip": "Remember both facts: Faustini Crater (Moon south pole) → Chandrayaan-2 DFSAR; Mesalina bishnoi → new lizard species from Bikaner, Rajasthan."
+      },
+      {
+        "id": "ca-20261205-19",
+        "category": "Sports & Awards",
+        "title": "SVANidhi Samman Awards 2026 & Cooperative Banking Technology Honor",
+        "summary": "Union Minister Manohar Lal Khattar presented the SVANidhi Samman Awards 2026 for top performance under PM SVANidhi, while Meghalaya Co-operative Apex Bank won the Tech Adoption Award.",
+        "keyPoints": [
+          "PM SVANidhi (PM Street Vendor's AtmaNirbhar Nidhi), launched in June 2020 by the Ministry of Housing & Urban Affairs (MoHUA), provides collateral-free working capital loans to street vendors.",
+          "Top Performing States (2026): Madhya Pradesh, Uttar Pradesh, and Andhra Pradesh; Top Hilly/North-Eastern State: Assam.",
+          "Top Lending Banks: SBI, Bank of Baroda, PNB, and Union Bank of India; separately, Meghalaya Co-operative Apex Bank Ltd (MCAB) won Excellence in Technology Adoption in New Delhi."
+        ],
+        "examTip": "PM SVANidhi is implemented by MoHUA (Minister: Manohar Lal Khattar) with SIDBI as implementation partner."
+      },
+      {
+        "id": "ca-20261205-20",
+        "category": "Sports & Awards",
+        "title": "Indian Chess Stars Shine on FIDE Circuit, F1 Qatar GP & Eco-Friendly Milk Pouches",
+        "summary": "Young Indian chess talents Ethan Vaz and B. Savitha Shri notched international FIDE successes, Kimi Antonelli won the F1 Qatar Grand Prix, and Mother Dairy launched naturally degradable milk pouches.",
+        "keyPoints": [
+          "India's chess boom continues following recent Olympiad triumphs, with emerging talents Ethan Vaz and B. Savitha Shri posting standout results on the international FIDE circuit.",
+          "In Formula 1, Kimi Antonelli clinched victory at the Qatar Grand Prix (Lusail International Circuit).",
+          "On the sustainability front, Mother Dairy rolled out India's naturally degradable milk pouches starting in Delhi-NCR to cut single-use plastic waste."
+        ],
+        "examTip": "FIDE (International Chess Federation) is headquartered in Lausanne, Switzerland; India's Viswanathan Anand serves as FIDE Deputy President."
+      }
+    ],
+    "staticGK": [
+      {
+        "id": "gk-20261205-1",
+        "title": "Indian Polity: Fundamental Rights, Writs, DPSPs & Fundamental Duties (Arts 12–51A)",
+        "tag": "Polity & Constitution",
+        "overview": "Core constitutional provisions protecting citizen liberties, judicial remedies (writs), welfare directives, and civic duties.",
+        "points": [
+          "Fundamental Rights (Part III, Articles 12–35) are borrowed from the US Bill of Rights and are justiciable (enforceable by courts).",
+          "Six Fundamental Rights: Right to Equality (Arts 14–18), Freedom (Arts 19–22), Against Exploitation (Arts 23–24), Freedom of Religion (Arts 25–28), Cultural & Educational Rights (Arts 29–30), Constitutional Remedies (Art 32).",
+          "Right to Property was removed from Fundamental Rights by the 44th Amendment Act (1978) and made a legal right under Article 300A.",
+          "Article 32 (called 'Heart and Soul of the Constitution' by Dr. B.R. Ambedkar) empowers the Supreme Court to issue 5 Writs; High Courts issue writs under Article 226.",
+          "Five Writs: Habeas Corpus ('to have the body'), Mandamus ('we command'), Prohibition ('to forbid'), Certiorari ('to be certified'), and Quo Warranto ('by what authority').",
+          "Article 17 abolishes Untouchability; Article 18 abolishes Titles (except military and academic); Article 21A (86th Amendment, 2002) guarantees Free & Compulsory Education for ages 6–14.",
+          "Directive Principles of State Policy (Part IV, Articles 36–51) are borrowed from Ireland and are non-justiciable guidelines for a welfare state.",
+          "Key DPSPs: Art 40 (Village Panchayats), Art 44 (Uniform Civil Code), Art 48A (Environment & Wildlife), Art 50 (Separation of Judiciary from Executive), Art 51 (International Peace).",
+          "Fundamental Duties (Part IVA, Article 51A) were added by the 42nd Amendment (1976) on the Swaran Singh Committee's recommendation (borrowed from USSR).",
+          "Originally 10 Fundamental Duties; the 11th duty (parents/guardians to provide education to children aged 6–14) was added by the 86th Amendment Act (2002)."
+        ],
+        "flashcards": [
+          {
+            "q": "Which Article did Dr. B.R. Ambedkar call the 'Heart and Soul of the Constitution'?",
+            "a": "Article 32 (Right to Constitutional Remedies)."
+          },
+          {
+            "q": "Which Constitutional Amendment moved the Right to Property to Article 300A?",
+            "a": "44th Constitutional Amendment Act, 1978."
+          },
+          {
+            "q": "Which writ literally means 'by what authority' and checks illegal usurpation of a public office?",
+            "a": "Quo Warranto."
+          },
+          {
+            "q": "Which Article directs the State to secure a Uniform Civil Code (UCC)?",
+            "a": "Article 44 (Directive Principles of State Policy)."
+          },
+          {
+            "q": "On which committee's recommendation were Fundamental Duties added to the Constitution?",
+            "a": "Swaran Singh Committee (42nd Amendment Act, 1976)."
+          },
+          {
+            "q": "Under which Articles can the Supreme Court and High Courts issue writs respectively?",
+            "a": "Supreme Court: Article 32; High Courts: Article 226."
+          }
+        ]
+      },
+      {
+        "id": "gk-20261205-2",
+        "title": "Ancient India: Indus Valley, Vedic Age, Buddhism, Jainism & Mauryan Empire",
+        "tag": "History & Culture",
+        "overview": "High-frequency CUET topics spanning Harappan urbanism, heterodox philosophies, and Ashoka's Dhamma.",
+        "points": [
+          "Indus Valley Civilization (c. 2500–1750 BCE): Harappa (excavated by Daya Ram Sahni, 1921, on River Ravi) and Mohenjodaro (R.D. Banerji, 1922, on River Indus).",
+          "Key IVC sites: Lothal (Gujarat — dockyard), Kalibangan (Rajasthan — ploughed field, fire altars), Dholavira (Gujarat — UNESCO site, 3-part town & water reservoirs), Rakhigarhi (Haryana — largest Indian IVC site).",
+          "Vedic Literature: Rigveda (oldest, 1028 hymns, Gayatri Mantra in 3rd Mandala), Samaveda (music), Yajurveda (rituals), Atharvaveda (charms & medicine). 'Satyameva Jayate' comes from Mundaka Upanishad.",
+          "Buddhism: Founded by Siddhartha Gautama (born at Lumbini, enlightenment at Bodh Gaya, 1st sermon 'Dhammachakkappavattana' at Sarnath, Mahaparinirvana at Kushinagar).",
+          "Four Buddhist Councils: 1st at Rajagriha (Ajatashatru), 2nd at Vaishali (Kalasoka), 3rd at Pataliputra (Ashoka), 4th at Kundalvana, Kashmir (Kanishka — Hinayana/Mahayana split).",
+          "Jainism: 24 Tirthankaras — 1st Rishabhanatha, 23rd Parshvanatha, 24th Vardhamana Mahavira (born at Kundagrama near Vaishali, Kaivalya at Jrimbhikagrama, Nirvana at Pavapuri).",
+          "Triratnas of Jainism: Right Faith (Samyak Darshana), Right Knowledge (Samyak Jnana), Right Conduct (Samyak Charitra).",
+          "Mauryan Empire (322–185 BCE): Founded by Chandragupta Maurya with Chanakya/Kautilya (author of Arthashastra); Greek ambassador Megasthenes wrote 'Indica'.",
+          "Emperor Ashoka: Fought the Kalinga War (261 BCE, recorded in Major Rock Edict XIII), embraced Buddhism, and used Brahmi, Kharosthi, Greek, and Aramaic scripts.",
+          "James Prinsep first deciphered Ashokan Brahmi edicts in 1837; Sarnath Lion Capital is India's National Emblem."
+        ],
+        "flashcards": [
+          {
+            "q": "Which Indus Valley site is famous for its ancient tidal dockyard?",
+            "a": "Lothal (on the Bhogava river in Gujarat)."
+          },
+          {
+            "q": "From which Upanishad is India's national motto 'Satyameva Jayate' taken?",
+            "a": "Mundaka Upanishad."
+          },
+          {
+            "q": "Where did Gautama Buddha deliver his first sermon (Dhammachakkappavattana)?",
+            "a": "Sarnath (near Varanasi, Uttar Pradesh)."
+          },
+          {
+            "q": "Which Ashokan Rock Edict describes the horrors of the Kalinga War (261 BCE)?",
+            "a": "Major Rock Edict XIII."
+          },
+          {
+            "q": "Who first deciphered the Ashokan Brahmi script in 1837?",
+            "a": "James Prinsep."
+          },
+          {
+            "q": "Who wrote 'Indica' while serving as Seleucus Nicator's ambassador at Chandragupta Maurya's court?",
+            "a": "Megasthenes."
+          }
+        ]
+      },
+      {
+        "id": "gk-20261205-3",
+        "title": "Indian Geography: River Systems, Mountain Passes & Soils of India",
+        "tag": "Geography",
+        "overview": "Essential physical geography of India: drainage basins, strategic Himalayan passes, and ICAR soil types.",
+        "points": [
+          "Ganga System: Formed at Devprayag by the confluence of Alaknanda and Bhagirathi; longest river in India (2,525 km); enters Bangladesh as Padma.",
+          "Brahmaputra System: Originates near Mansarovar (Chemayungdung glacier) as Yarlung Tsangpo in Tibet, enters Arunachal Pradesh as Siang/Dihang, forms Majuli (world's largest river island) in Assam, and enters Bangladesh as Jamuna.",
+          "Peninsular Rivers (East-flowing into Bay of Bengal): Mahanadi, Godavari ('Dakshin Ganga', longest peninsular river — 1,465 km), Krishna, Kaveri.",
+          "Peninsular Rivers (West-flowing into Arabian Sea): Narmada (originates at Amarkantak, flows through rift valley between Vindhya & Satpura) and Tapi; both form estuaries, not deltas.",
+          "Major Himalayan Passes: Zoji La (Srinagar–Leh), Banihal Pass (Jawahar Tunnel), Rohtang Pass (Atal Tunnel, Himachal), Shipki La (Sutlej enters India), Nathu La & Jelep La (Sikkim), Bomdi La (Arunachal).",
+          "ICAR classifies Indian soils into 8 major groups; Alluvial Soil covers ~40% of India (Khadar = new fertile alluvium; Bhangar = old alluvium with kankar).",
+          "Black Soil (Regur / Cotton Soil): Covers Deccan Trap (Maharashtra, MP, Gujarat); self-ploughing, high moisture retention, rich in lime, iron, magnesia.",
+          "Red & Yellow Soil: Red color due to ferric oxide diffusion in crystalline rocks; Laterite Soil forms under high temperature & heavy rainfall (leaching) — ideal for cashew, tea, coffee.",
+          "Tropic of Cancer (23.5°N) passes through 8 Indian states: Gujarat, Rajasthan, MP, Chhattisgarh, Jharkhand, West Bengal, Tripura, and Mizoram.",
+          "Indian Standard Time (IST) meridian is 82.5°E (passes near Mirzapur, UP) — 5 hours 30 minutes ahead of GMT/UTC."
+        ],
+        "flashcards": [
+          {
+            "q": "At which Prayag do the Alaknanda and Bhagirathi rivers meet to form the Ganga?",
+            "a": "Devprayag (Uttarakhand)."
+          },
+          {
+            "q": "Which two major peninsular rivers flow westwards through rift valleys and form estuaries?",
+            "a": "Narmada and Tapi."
+          },
+          {
+            "q": "What is the local name for Black Cotton Soil found in the Deccan Trap?",
+            "a": "Regur soil."
+          },
+          {
+            "q": "Through which pass does the Sutlej river enter India from Tibet?",
+            "a": "Shipki La (Himachal Pradesh)."
+          },
+          {
+            "q": "How many Indian states does the Tropic of Cancer pass through?",
+            "a": "8 states (GJ, RJ, MP, CG, JH, WB, TR, MZ)."
+          },
+          {
+            "q": "Which river forms Majuli, the world's largest inhabited river island?",
+            "a": "Brahmaputra (in Assam)."
+          }
+        ]
+      },
+      {
+        "id": "gk-20261205-4",
+        "title": "General Science: Human Body Systems, Vitamins, Diseases & Vaccines",
+        "tag": "General Science",
+        "overview": "High-scoring biology facts on nutrition, deficiency disorders, blood groups, hormones, and pathogens.",
+        "points": [
+          "Water-soluble vitamins: Vitamin B-complex and Vitamin C (excess excreted in urine). Fat-soluble vitamins: A, D, E, and K (stored in liver/adipose tissue).",
+          "Deficiency Diseases: Vit A (Retinol) → Night Blindness; Vit B1 (Thiamine) → Beriberi; Vit B12 (Cyanocobalamin) → Pernicious Anaemia; Vit C (Ascorbic acid) → Scurvy; Vit D (Calciferol) → Rickets/Osteomalacia; Vit K (Phylloquinone) → Delayed blood clotting.",
+          "Blood Groups (discovered by Karl Landsteiner): O-negative is Universal Donor; AB-positive is Universal Recipient. Normal blood pH is 7.35–7.45.",
+          "Master Gland: Pituitary gland (regulated by Hypothalamus). Largest gland: Liver. Largest organ: Skin. Longest bone: Femur; smallest bone: Stapes (ear).",
+          "Pancreas is a mixed (heterocrine) gland: Islets of Langerhans beta cells secrete Insulin (lowers blood glucose); deficiency causes Diabetes Mellitus.",
+          "Bacterial Diseases: Tuberculosis (Mycobacterium tuberculosis — BCG vaccine), Typhoid (Salmonella typhi — Widal test), Cholera (Vibrio cholerae), Tetanus, Plague.",
+          "Viral Diseases: AIDS (HIV — ELISA test), Dengue (Aedes aegypti mosquito), Polio, Measles, Rabies (Lyssavirus), Hepatitis B.",
+          "Protozoan Diseases: Malaria (Plasmodium — female Anopheles mosquito; treated with Quinine/Artemisinin), Kala-azar (Leishmania — sandfly), Sleeping Sickness (Trypanosoma — tsetse fly).",
+          "Edward Jenner developed the first vaccine (Smallpox, 1796); Louis Pasteur developed the Rabies vaccine; Alexander Fleming discovered Penicillin (1928).",
+          "Normal adult human heart beats ~72 times/minute; normal blood pressure is 120/80 mmHg (measured by Sphygmomanometer)."
+        ],
+        "flashcards": [
+          {
+            "q": "Which vitamins are fat-soluble?",
+            "a": "Vitamins A, D, E, and K."
+          },
+          {
+            "q": "Which diagnostic test is commonly used for Typhoid fever?",
+            "a": "Widal Test."
+          },
+          {
+            "q": "Which mosquito transmits Dengue and Chikungunya?",
+            "a": "Female Aedes aegypti mosquito."
+          },
+          {
+            "q": "Which gland in the human body is both endocrine and exocrine (mixed gland)?",
+            "a": "Pancreas."
+          },
+          {
+            "q": "Deficiency of which vitamin causes Scurvy?",
+            "a": "Vitamin C (Ascorbic Acid)."
+          },
+          {
+            "q": "Who discovered Penicillin in 1928?",
+            "a": "Alexander Fleming."
+          }
+        ]
+      },
+      {
+        "id": "gk-20261205-5",
+        "title": "Indian Economy: RBI Monetary Policy Tools, Inflation & Financial Markets",
+        "tag": "Economy & Banking",
+        "overview": "Master monetary policy instruments, inflation indices, and capital-market regulators frequently tested in CUET.",
+        "points": [
+          "Reserve Bank of India (RBI): Established on 1 April 1935 (Hilton Young Commission / RBI Act 1934), nationalized on 1 January 1949; HQ shifted from Calcutta to Mumbai in 1937.",
+          "Quantitative Policy Tools: Repo Rate (RBI lends to banks), Reverse Repo / SDF (RBI absorbs liquidity), Bank Rate, CRR (Cash Reserve Ratio — cash kept with RBI, earns no interest), SLR (Statutory Liquidity Ratio — liquid assets kept by banks themselves), and Open Market Operations (OMO).",
+          "Inflation Target: Flexible Inflation Targeting (FIT) sets CPI headline inflation at 4% with a +/- 2% tolerance band (2% to 6%).",
+          "CPI (Consumer Price Index) is compiled by NSO (MoSPI) and tracks retail prices; WPI (Wholesale Price Index) is compiled by DPIIT (Ministry of Commerce) and covers goods only (no services).",
+          "Stagflation: Simultaneous high inflation + stagnant economic growth + high unemployment. Deflation: Persistent fall in general price level.",
+          "Fiscal Deficit = Total Expenditure − Total Receipts (excluding borrowings); Primary Deficit = Fiscal Deficit − Interest Payments.",
+          "SEBI (Securities and Exchange Board of India): Set up in 1988, statutory status in 1992 (HQ: Mumbai); regulates stock exchanges (BSE — Sensex 30; NSE — Nifty 50).",
+          "Other Regulators: IRDAI (Insurance, HQ: Hyderabad), PFRDA (Pensions, HQ: New Delhi), NABARD (Rural/Agri credit, est. 1982 on B. Sivaraman Committee, HQ: Mumbai), SIDBI (MSMEs, HQ: Lucknow).",
+          "GST (Goods and Services Tax): Introduced on 1 July 2017 via 101st Constitutional Amendment Act; GST Council (Article 279A) is chaired by the Union Finance Minister.",
+          "Gini Coefficient measures income inequality (0 = perfect equality, 1 = perfect inequality); Lorenz Curve is its graphical representation."
+        ],
+        "flashcards": [
+          {
+            "q": "What is the RBI's Flexible Inflation Targeting (FIT) band for CPI inflation?",
+            "a": "4% +/- 2% (i.e., 2% to 6%)."
+          },
+          {
+            "q": "What is the formula for Primary Deficit?",
+            "a": "Fiscal Deficit minus Interest Payments."
+          },
+          {
+            "q": "On which committee's recommendation was NABARD established in 1982?",
+            "a": "B. Sivaraman Committee."
+          },
+          {
+            "q": "Which Constitutional Amendment introduced GST and which Article established the GST Council?",
+            "a": "101st Constitutional Amendment Act (2016); Article 279A."
+          },
+          {
+            "q": "Where are the headquarters of IRDAI and SIDBI located?",
+            "a": "IRDAI: Hyderabad; SIDBI: Lucknow."
+          },
+          {
+            "q": "What does the Gini Coefficient measure?",
+            "a": "Income or wealth inequality (0 = perfect equality, 1 = maximum inequality)."
+          }
+        ]
+      },
+      {
+        "id": "gk-20261205-6",
+        "title": "Defence & Space: Armed Forces Commands, Missiles & ISRO Launch Vehicles",
+        "tag": "Defence & Space",
+        "overview": "Complete snapshot of India's tri-service commands, IGMDP missile family, and ISRO's rocket fleet.",
+        "points": [
+          "Indian Navy has 3 Commands: Western (Mumbai), Eastern (Visakhapatnam), and Southern (Kochi — Training Command).",
+          "Indian Army has 7 Commands (Northern-Udhampur, Western-Chandimandir, Southern-Pune, Eastern-Kolkata, Central-Lucknow, South Western-Jaipur, ARTRAC-Shimla); Indian Air Force also has 7 Commands.",
+          "Andaman & Nicobar Command (Port Blair / Sri Vijaya Puram) is India's first Tri-Service Theatre Command.",
+          "IGMDP (Integrated Guided Missile Development Programme, led by Dr. A.P.J. Abdul Kalam): PATNA — Prithvi (surface-to-surface), Agni (ballistic), Trishul (surface-to-air), Nag (anti-tank), Akash (medium-range SAM).",
+          "BrahMos: World's fastest supersonic cruise missile (~Mach 2.8–3), jointly developed by India (DRDO) and Russia (NPO Mashinostroyeniya), named after Brahmaputra & Moskva rivers.",
+          "Aircraft Carriers: INS Vikramaditya (Russian Kiev-class) and INS Vikrant (IAC-1, India's first indigenously built aircraft carrier by Cochin Shipyard).",
+          "Nuclear Submarines: INS Arihant & INS Arighaat (SSBNs providing India's nuclear triad sea-leg).",
+          "ISRO (Est. 15 August 1969, HQ: Bengaluru; founder Dr. Vikram Sarabhai): Launchport at Satish Dhawan Space Centre (SDSC), Sriharikota, Andhra Pradesh.",
+          "ISRO Launch Vehicles: SSLV (small satellites, up to 500 kg LEO), PSLV ('Workhorse of ISRO', 4-stage), GSLV Mk-II (cryogenic upper stage, ~2.2t GTO), LVM3 / GSLV Mk-III ('Bahubali', launched Chandrayaan-3 & Gaganyaan).",
+          "Landmark ISRO Missions: Aryabhata (1975, 1st satellite), Chandrayaan-1 (2008, water discovery), Mangalyaan/MOM (2013–14), Chandrayaan-3 (23 Aug 2023 — National Space Day, Shiv Shakti Point), Aditya-L1 (Sun L1 point)."
+        ],
+        "flashcards": [
+          {
+            "q": "Where are the three commands of the Indian Navy headquartered?",
+            "a": "Mumbai (Western), Visakhapatnam (Eastern), and Kochi (Southern)."
+          },
+          {
+            "q": "What does the acronym PATNA stand for in India's IGMDP missile program?",
+            "a": "Prithvi, Agni, Trishul, Nag, and Akash."
+          },
+          {
+            "q": "Which two rivers give the BrahMos supersonic cruise missile its name?",
+            "a": "Brahmaputra (India) and Moskva (Russia)."
+          },
+          {
+            "q": "Which date is celebrated as India's National Space Day?",
+            "a": "23 August (commemorating Chandrayaan-3's lunar south pole landing in 2023)."
+          },
+          {
+            "q": "Which ISRO rocket is known as the 'Workhorse of ISRO'?",
+            "a": "PSLV (Polar Satellite Launch Vehicle)."
+          },
+          {
+            "q": "Where is India's first Tri-Service Theatre Command located?",
+            "a": "Andaman and Nicobar Command (Sri Vijaya Puram / Port Blair)."
+          }
+        ]
+      },
+      {
+        "id": "gk-20261205-7",
+        "title": "Art & Culture: Classical Dances, Musical Instruments & Folk Paintings",
+        "tag": "Art & Culture",
+        "overview": "Sangeet Natak Akademi's 8 classical dances, Hindustani vs Carnatic music maestros, and GI-tagged paintings.",
+        "points": [
+          "8 Classical Dances recognized by Sangeet Natak Akademi: Bharatanatyam (Tamil Nadu), Kathak (North India/UP), Kathakali & Mohiniyattam (Kerala), Kuchipudi (Andhra Pradesh), Odissi (Odisha), Manipuri (Manipur), and Sattriya (Assam — introduced by Srimanta Sankardeva).",
+          "Classical Music Maestros: Sitar (Pt. Ravi Shankar), Tabla (Ustad Zakir Hussain, Alla Rakha), Shehnai (Ustad Bismillah Khan), Santoor (Pt. Shivkumar Sharma), Flute (Pt. Hariprasad Chaurasia), Sarod (Ustad Amjad Ali Khan).",
+          "Folk Dances: Bihu (Assam), Garba & Dandiya (Gujarat), Ghoomar & Kalbelia (Rajasthan), Lavani (Maharashtra), Bhangra & Giddha (Punjab), Chhau (Jharkhand/Odisha/WB), Yakshagana (Karnataka), Rouf (J&K).",
+          "Traditional Paintings: Madhubani/Mithila (Bihar), Warli (Maharashtra), Pattachitra (Odisha & WB), Kalamkari (Andhra Pradesh), Phad (Rajasthan), Gond (Madhya Pradesh), Tanjore (Tamil Nadu), Thangka (Ladakh/Sikkim/HP).",
+          "Classical Languages of India: Expanded to 11 languages — Tamil (2004), Sanskrit (2005), Kannada (2008), Telugu (2008), Malayalam (2013), Odia (2014), plus Marathi, Pali, Prakrit, Assamese, and Bengali (approved Oct 2024).",
+          "Temple Architecture Styles: Nagara (North India — curved Shikhara, e.g., Khajuraho, Konark), Dravida (South India — pyramidal Vimana & Gopuram, e.g., Brihadeeswarar), Vesara (Deccan hybrid — Hoysala & Chalukya temples).",
+          "UNESCO Intangible Cultural Heritage from India includes Koodiyattam, Vedic Chanting, Ramlila, Yoga, Kumbh Mela, Durga Puja (Kolkata), and Garba of Gujarat."
+        ],
+        "flashcards": [
+          {
+            "q": "Which classical dance form of Assam was introduced by Vaishnava saint Srimanta Sankardeva?",
+            "a": "Sattriya."
+          },
+          {
+            "q": "Which musical instruments are associated with Ustad Bismillah Khan and Pt. Shivkumar Sharma?",
+            "a": "Ustad Bismillah Khan: Shehnai; Pt. Shivkumar Sharma: Santoor."
+          },
+          {
+            "q": "Which Indian states are famous for Warli and Madhubani paintings respectively?",
+            "a": "Warli: Maharashtra; Madhubani: Bihar."
+          },
+          {
+            "q": "Which was the first language to be accorded Classical Language status in India (2004)?",
+            "a": "Tamil."
+          },
+          {
+            "q": "Which temple architecture style features tall pyramidal Vimanas and ornate Gopurams?",
+            "a": "Dravida style (South India)."
+          },
+          {
+            "q": "Which traditional dance-drama belongs to Karnataka?",
+            "a": "Yakshagana."
+          }
+        ]
+      },
+      {
+        "id": "gk-20261205-8",
+        "title": "International Organizations: UN Organs, BRICS, SCO, ASEAN & Headquarters",
+        "tag": "International Affairs",
+        "overview": "Must-know headquarters, founding years, and India's membership status in major multilateral groupings.",
+        "points": [
+          "United Nations (Est. 24 Oct 1945, HQ: New York): 6 Principal Organs — UNGA, UNSC (5 permanent veto members: US, UK, France, Russia, China + 10 non-permanent), ECOSOC, Trusteeship Council, Secretariat, and ICJ (only organ outside NY — located at The Hague, Netherlands).",
+          "Bretton Woods Twins (1944, HQ: Washington, D.C.): IMF (International Monetary Fund — SDR currency basket: USD, EUR, CNY, JPY, GBP) and World Bank (IBRD + IDA).",
+          "Geneva-based HQs: WHO, WTO (est. 1995 replacing GATT), ILO, WIPO, UNHRC, WEF, WMO, ITU, and Red Cross (ICRC).",
+          "Other Key HQs: UNESCO & OECD (Paris), FAO & WFP (Rome), IAEA & OPEC (Vienna), UNEP & UN-Habitat (Nairobi), ICJ & OPCW (The Hague), ADB (Manila), AIIB (Beijing), NDB/BRICS Bank (Shanghai).",
+          "BRICS: Original 5 (Brazil, Russia, India, China, South Africa) expanded to BRICS+ adding Egypt, Ethiopia, Iran, UAE (2024) and Indonesia (2025).",
+          "SCO (Shanghai Cooperation Organisation, est. 2001, HQ: Beijing): 10 members including India & Pakistan (joined 2017), Iran (2023), and Belarus (2024).",
+          "ASEAN (Est. 1967 Bangkok Declaration, HQ: Jakarta): 10 Southeast Asian nations; India is a Comprehensive Strategic Partner (not a full member).",
+          "QUAD: India, USA, Japan, Australia (Malabar naval exercise). BIMSTEC (HQ: Dhaka): 7 Bay of Bengal nations (India, Bangladesh, Bhutan, Nepal, Sri Lanka, Myanmar, Thailand).",
+          "International Solar Alliance (ISA): Co-founded by India & France at COP21 (2015); first treaty-based international organization headquartered in India (Gurugram, Haryana).",
+          "G20: 19 countries + European Union + African Union (admitted during India's 2023 New Delhi Presidency)."
+        ],
+        "flashcards": [
+          {
+            "q": "Which is the only principal organ of the United Nations headquartered outside New York?",
+            "a": "International Court of Justice (ICJ), located at The Hague, Netherlands."
+          },
+          {
+            "q": "Where are the headquarters of FAO (Food and Agriculture Organization) and IAEA located?",
+            "a": "FAO: Rome (Italy); IAEA: Vienna (Austria)."
+          },
+          {
+            "q": "Where is the headquarters of the International Solar Alliance (ISA)?",
+            "a": "Gurugram, Haryana (India)."
+          },
+          {
+            "q": "Which regional bloc was admitted as a permanent member of the G20 during India's 2023 Presidency?",
+            "a": "African Union (AU)."
+          },
+          {
+            "q": "Where are the headquarters of ADB (Asian Development Bank) and NDB (New Development Bank)?",
+            "a": "ADB: Manila (Philippines); NDB: Shanghai (China)."
+          },
+          {
+            "q": "Which four nations form the QUAD grouping?",
+            "a": "India, United States, Japan, and Australia."
+          }
+        ]
+      },
+      {
+        "id": "gk-20261205-9",
+        "title": "Important Days of December, Nobel Prizes & Bharat Ratna Facts",
+        "tag": "Static GK & Awards",
+        "overview": "Complete December calendar for competitive exams alongside India's highest civilian and Nobel honors.",
+        "points": [
+          "Early December Days: 1 Dec (World AIDS Day), 2 Dec (National Pollution Control Day), 3 Dec (Int'l Day of Persons with Disabilities), 4 Dec (Indian Navy Day), 5 Dec (World Soil Day & Int'l Volunteer Day), 6 Dec (Mahaparinirvan Diwas), 7 Dec (Armed Forces Flag Day).",
+          "Mid-December Days: 9 Dec (Int'l Anti-Corruption Day), 10 Dec (Human Rights Day — UDHR 1948), 11 Dec (UNICEF Day & Int'l Mountain Day), 14 Dec (National Energy Conservation Day), 16 Dec (Vijay Diwas — 1971 war), 18 Dec (Minorities Rights Day), 19 Dec (Goa Liberation Day — Operation Vijay 1961).",
+          "Late December Days: 22 Dec (National Mathematics Day — Srinivasa Ramanujan), 23 Dec (Kisan Diwas — Chaudhary Charan Singh), 24 Dec (National Consumer Rights Day — CPA 1986), 25 Dec (Good Governance Day — Atal Bihari Vajpayee), 26 Dec (Veer Bal Diwas).",
+          "Nobel Prizes (Est. 1901; Economics added in 1968 by Sveriges Riksbank): Awarded in Stockholm, Sweden — EXCEPT the Nobel Peace Prize, which is awarded in Oslo, Norway.",
+          "Indian/Indian-Origin Nobel Laureates: Rabindranath Tagore (Literature, 1913 — 1st Asian), C.V. Raman (Physics, 1930 — Raman Effect), Har Gobind Khorana (Medicine, 1968), Mother Teresa (Peace, 1979), S. Chandrasekhar (Physics, 1983), Amartya Sen (Economics, 1998), Venkatraman Ramakrishnan (Chemistry, 2009), Kailash Satyarthi (Peace, 2014), Abhijit Banerjee (Economics, 2019).",
+          "Bharat Ratna (Est. 1954): First three recipients were C. Rajagopalachari, Dr. S. Radhakrishnan, and Dr. C.V. Raman.",
+          "Foreign Bharat Ratna recipients: Khan Abdul Ghaffar Khan (1987, Frontier Gandhi) and Nelson Mandela (1990).",
+          "Youngest & only sportsperson to receive Bharat Ratna: Sachin Tendulkar (2014); 2024 recipients included Karpoori Thakur, L.K. Advani, P.V. Narasimha Rao, Chaudhary Charan Singh, and M.S. Swaminathan."
+        ],
+        "flashcards": [
+          {
+            "q": "Whose birth anniversary is celebrated as National Mathematics Day on 22 December?",
+            "a": "Srinivasa Ramanujan."
+          },
+          {
+            "q": "Which Nobel Prize is awarded in Oslo, Norway instead of Stockholm, Sweden?",
+            "a": "Nobel Peace Prize."
+          },
+          {
+            "q": "Which operation liberated Goa from Portuguese rule on 19 December 1961?",
+            "a": "Operation Vijay."
+          },
+          {
+            "q": "Who were the first three recipients of the Bharat Ratna in 1954?",
+            "a": "C. Rajagopalachari, Dr. S. Radhakrishnan, and Dr. C.V. Raman."
+          },
+          {
+            "q": "Whose birth anniversaries are observed on 23 Dec (Kisan Diwas) and 25 Dec (Good Governance Day)?",
+            "a": "23 Dec: Chaudhary Charan Singh; 25 Dec: Atal Bihari Vajpayee."
+          },
+          {
+            "q": "Which date commemorates the adoption of the Universal Declaration of Human Rights (1948)?",
+            "a": "10 December (Human Rights Day)."
+          }
+        ]
+      },
+      {
+        "id": "gk-20261205-10",
+        "title": "Emerging Tech: Quantum Computing, Cryptography & India's Digital Public Infrastructure",
+        "tag": "Science & Technology",
+        "overview": "Modern tech concepts linked to current affairs: qubits, PQC, India Stack, and AI fundamentals.",
+        "points": [
+          "Classical bit holds 0 or 1; a Quantum Bit (Qubit) can exist in a superposition of 0 and 1 simultaneously and exhibits entanglement.",
+          "Shor's Algorithm (1994) enables quantum computers to factor large integers exponentially faster, threatening RSA and Elliptic Curve Cryptography (ECC).",
+          "Post-Quantum Cryptography (PQC) relies on quantum-resistant math problems (like lattice-based and hash-based cryptography) standardized by NIST.",
+          "Quantum Key Distribution (QKD) uses quantum mechanics (e.g., photon polarization) to detect eavesdropping during encryption key exchange.",
+          "India Stack (Digital Public Infrastructure — DPI) has 3 layers: Identity (Aadhaar), Payments (UPI, AePS), and Data Empowerment (DigiLocker, Account Aggregator / DEPA).",
+          "UPI (Unified Payments Interface): Built by NPCI (National Payments Corporation of India, est. 2008 by RBI & IBA); operates 24x7 instant inter-bank transfers.",
+          "ONDC (Open Network for Digital Commerce): Unbundled open protocol to democratize e-commerce in India.",
+          "IndiaAI Mission: Government initiative to build indigenous GPU compute capacity, foundation models, and AI datasets (AIKosh).",
+          "Supercomputers of India: PARAM 8000 (1991, India's 1st supercomputer by C-DAC under Vijay Bhatkar); AIRAWAT (AI supercomputer at C-DAC Pune) and PARAM Rudra systems under National Supercomputing Mission.",
+          "5G & 6G: 5G operates on low, mid, and mmWave bands for ultra-low latency; India's Bharat 6G Vision targets 6G leadership by 2030."
+        ],
+        "flashcards": [
+          {
+            "q": "What are the two core quantum properties that give Qubits computing power beyond classical bits?",
+            "a": "Superposition and Entanglement."
+          },
+          {
+            "q": "Which quantum algorithm poses a threat to current RSA public-key encryption?",
+            "a": "Shor's Algorithm."
+          },
+          {
+            "q": "Which organization developed and operates India's UPI payment system?",
+            "a": "NPCI (National Payments Corporation of India)."
+          },
+          {
+            "q": "What are the three layers of India Stack (Digital Public Infrastructure)?",
+            "a": "Identity (Aadhaar), Payments (UPI), and Data Empowerment (DigiLocker / Account Aggregator)."
+          },
+          {
+            "q": "Who is regarded as the architect of India's first supercomputer, PARAM 8000?",
+            "a": "Dr. Vijay P. Bhatkar (C-DAC, 1991)."
+          },
+          {
+            "q": "What does ONDC stand for in India's digital economy?",
+            "a": "Open Network for Digital Commerce."
+          }
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "id": "q-20261205-1",
+        "format": "Direct Fact",
+        "topic": "Current Affairs · Important Days",
+        "question": "World Soil Day is observed annually on 5 December to honor the birthday of which country's late monarch who championed soil conservation?",
+        "options": [
+          "Japan",
+          "Thailand",
+          "Bhutan",
+          "Nepal"
+        ],
+        "answer": 1,
+        "explanation": "December 5 was designated as World Soil Day by the UN/FAO to honor the birthday of Thailand's late King Bhumibol Adulyadej."
+      },
+      {
+        "id": "q-20261205-2",
+        "format": "Direct Fact",
+        "topic": "Current Affairs · Important Days",
+        "question": "Indian Navy Day is celebrated on 4 December every year to commemorate which naval operation of the 1971 Indo-Pakistan War?",
+        "options": [
+          "Operation Vijay",
+          "Operation Meghdoot",
+          "Operation Trident",
+          "Operation Cactus"
+        ],
+        "answer": 2,
+        "explanation": "Operation Trident (4–5 December 1971) was the Indian Navy's decisive missile boat attack on Karachi harbour."
+      },
+      {
+        "id": "q-20261205-3",
+        "format": "Direct Fact",
+        "topic": "Current Affairs · Important Days",
+        "question": "National Pollution Control Day (2 December) commemorates the victims of the 1984 Bhopal Gas Tragedy caused by the leakage of which toxic gas?",
+        "options": [
+          "Carbon Monoxide",
+          "Methyl Isocyanate",
+          "Sulphur Dioxide",
+          "Phosgene"
+        ],
+        "answer": 1,
+        "explanation": "Methyl Isocyanate (MIC) leaked from the Union Carbide pesticide plant in Bhopal on the night of 2–3 December 1984."
+      },
+      {
+        "id": "q-20261205-4",
+        "format": "Direct Fact",
+        "topic": "Current Affairs · Important Days",
+        "question": "Mahaparinirvan Diwas is observed on 6 December to mark the death anniversary of Dr. B.R. Ambedkar. Where is his memorial 'Chaitya Bhoomi' located?",
+        "options": [
+          "New Delhi",
+          "Nagpur",
+          "Mumbai",
+          "Mhow"
+        ],
+        "answer": 2,
+        "explanation": "Chaitya Bhoomi is located at Dadar in Mumbai, Maharashtra; Mhow (MP) is Dr. Ambedkar's birthplace."
+      },
+      {
+        "id": "q-20261205-5",
+        "format": "Statement-Based",
+        "topic": "Current Affairs · Economy & Banking",
+        "question": "Consider the following statements regarding the RBI MPC's December 2026 policy review:\n1. The policy repo rate was hiked to 6%.\n2. India's FY27 real GDP growth forecast was upgraded to 7.5%.\nWhich of the statements given above is/are correct?",
+        "options": [
+          "1 only",
+          "2 only",
+          "Both 1 and 2",
+          "Neither 1 nor 2"
+        ],
+        "answer": 2,
+        "explanation": "Both statements are correct: the RBI MPC raised the repo rate to 6% under calibrated tightening and upgraded FY27 GDP growth from 7.1% to 7.5%."
+      },
+      {
+        "id": "q-20261205-6",
+        "format": "Direct Fact",
+        "topic": "Current Affairs · Economy & Banking",
+        "question": "The RBI Digital Payments Index (RBI-DPI), which advanced to 536.85 for March 2026, uses which base period (Index = 100)?",
+        "options": [
+          "March 2015",
+          "March 2018",
+          "March 2020",
+          "March 2021"
+        ],
+        "answer": 1,
+        "explanation": "RBI-DPI uses March 2018 as its base period (Index = 100), with Payment Performance carrying the highest weightage (45%)."
+      },
+      {
+        "id": "q-20261205-7",
+        "format": "Assertion & Reason",
+        "topic": "Current Affairs · Economy & Banking",
+        "question": "Assertion (A): Account Aggregators (AAs) in India are described as 'data blind' intermediaries.\nReason (R): AAs facilitate encrypted, consent-based sharing of financial data between FIPs and FIUs without reading or storing customer data.",
+        "options": [
+          "Both A and R are true, and R is the correct explanation of A",
+          "Both A and R are true, but R is not the correct explanation of A",
+          "A is true, but R is false",
+          "A is false, but R is true"
+        ],
+        "answer": 0,
+        "explanation": "RBI-regulated NBFC-AA entities cannot view, store, or resell customer financial data, making them 'data blind' consent managers."
+      },
+      {
+        "id": "q-20261205-8",
+        "format": "Direct Fact",
+        "topic": "Current Affairs · Economy & Banking",
+        "question": "Under the RBI's Q2 FY27 balance of payments update, domestic oil refiners were permitted to purchase what share of their US dollar requirements directly from the open market?",
+        "options": [
+          "25%",
+          "50%",
+          "75%",
+          "100%"
+        ],
+        "answer": 1,
+        "explanation": "The RBI allowed domestic oil refiners to buy 50% of their USD requirements directly from the open market to deepen forex liquidity."
+      },
+      {
+        "id": "q-20261205-9",
+        "format": "Direct Fact",
+        "topic": "Current Affairs · International & Indices",
+        "question": "In the UNDP Human Development Report 2026, India entered the 'High Human Development' category for the first time with an HDI score of 0.700. What is India's rank out of 193 countries?",
+        "options": [
+          "119th",
+          "127th",
+          "134th",
+          "141st"
+        ],
+        "answer": 1,
+        "explanation": "India achieved an HDI score of 0.700 and ranked 127th out of 193 nations, entering the High Human Development bracket (0.700–0.799) for the first time."
+      },
+      {
+        "id": "q-20261205-10",
+        "format": "Match the Following",
+        "topic": "Current Affairs · International & Indices",
+        "question": "Match the following Global Indices with India's 2026 standing / publisher:\nA. Human Development Index — 1. 4th globally\nB. Global Innovation Index — 2. UNDP (Rank 127)\nC. Global Firepower Index — 3. WIPO (Rank 38)\nD. Henley Passport Index — 4. IATA data",
+        "options": [
+          "A-2, B-3, C-1, D-4",
+          "A-3, B-2, C-1, D-4",
+          "A-2, B-1, C-3, D-4",
+          "A-4, B-3, C-1, D-2"
+        ],
+        "answer": 0,
+        "explanation": "HDI is published by UNDP (India 127th), Global Innovation Index by WIPO (India 38th), Global Firepower ranks India 4th, and Henley Passport Index uses IATA data."
+      },
+      {
+        "id": "q-20261205-11",
+        "format": "Direct Fact",
+        "topic": "Current Affairs · Government Schemes",
+        "question": "Marking 6 years of the Nasha Mukt Bharat Abhiyaan, the Ministry of Social Justice and Empowerment announced that which day of every month will be observed as 'Nasha Mukti Sankalp Diwas'?",
+        "options": [
+          "1st",
+          "5th",
+          "10th",
+          "15th"
+        ],
+        "answer": 2,
+        "explanation": "MoSJE declared the 10th of every month as 'Nasha Mukti Sankalp Diwas' to strengthen anti-substance abuse awareness nationwide."
+      },
+      {
+        "id": "q-20261205-12",
+        "format": "Direct Fact",
+        "topic": "Current Affairs · Government Schemes",
+        "question": "Which Union Ministry is the nodal ministry for implementing India Semiconductor Mission (ISM) 2.0 and the Mobile Phone Manufacturing Scheme (MPMS)?",
+        "options": [
+          "Ministry of Commerce and Industry",
+          "Ministry of Electronics and Information Technology (MeitY)",
+          "Ministry of Science and Technology",
+          "Ministry of Heavy Industries"
+        ],
+        "answer": 1,
+        "explanation": "MeitY is the nodal ministry for ISM 2.0 and domestic electronics/mobile manufacturing schemes."
+      },
+      {
+        "id": "q-20261205-13",
+        "format": "Direct Fact",
+        "topic": "Current Affairs · Government Schemes",
+        "question": "The National Investment Policy for Urea (NIPU) promotes brownfield urea projects for domestic self-sufficiency. Which Indian cooperative developed the world's first Nano Urea?",
+        "options": [
+          "NAFED",
+          "IFFCO",
+          "AMUL",
+          "TRIFED"
+        ],
+        "answer": 1,
+        "explanation": "IFFCO (Indian Farmers Fertiliser Cooperative) developed Nano Urea at its Nano Biotechnology Research Centre in Kalol, Gujarat."
+      },
+      {
+        "id": "q-20261205-14",
+        "format": "Direct Fact",
+        "topic": "Current Affairs · National & Heritage",
+        "question": "Where is the headquarters of India's newly operationalized 18th railway zone, the South Coast Railway (SCoR)?",
+        "options": [
+          "Vijayawada",
+          "Secunderabad",
+          "Visakhapatnam",
+          "Bhubaneswar"
+        ],
+        "answer": 2,
+        "explanation": "South Coast Railway (SCoR) is headquartered at Visakhapatnam, Andhra Pradesh."
+      },
+      {
+        "id": "q-20261205-15",
+        "format": "Direct Fact",
+        "topic": "Current Affairs · National & Heritage",
+        "question": "The newly approved Chenab-Beas Link Tunnel project to boost water and hydropower connectivity is located in which Indian state?",
+        "options": [
+          "Uttarakhand",
+          "Himachal Pradesh",
+          "Punjab",
+          "Sikkim"
+        ],
+        "answer": 1,
+        "explanation": "The Chenab-Beas Link Tunnel project is located in Himachal Pradesh."
+      },
+      {
+        "id": "q-20261205-16",
+        "format": "Direct Fact",
+        "topic": "Current Affairs · Science & Space",
+        "question": "The Department of Science and Technology (DST) released a Quantum-Safe Roadmap to transition critical sectors to Post-Quantum Cryptography (PQC). Which quantum algorithm poses a direct threat to RSA encryption?",
+        "options": [
+          "Dijkstra's Algorithm",
+          "Shor's Algorithm",
+          "Bellman-Ford Algorithm",
+          "PageRank Algorithm"
+        ],
+        "answer": 1,
+        "explanation": "Shor's Algorithm can factor large prime numbers exponentially faster on a fault-tolerant quantum computer, threatening RSA and ECC encryption."
+      },
+      {
+        "id": "q-20261205-17",
+        "format": "Statement-Based",
+        "topic": "Current Affairs · Science & Space",
+        "question": "Consider the following statements about ISRO's 2026 launches:\n1. GSLV-F17 placed the EOS-05 (GISAT-1A) earth-imaging satellite into orbit.\n2. GSLV-F18 launched NVS-03 to strengthen India's indigenous NavIC navigation constellation.\nWhich of the above is/are correct?",
+        "options": [
+          "1 only",
+          "2 only",
+          "Both 1 and 2",
+          "Neither 1 nor 2"
+        ],
+        "answer": 2,
+        "explanation": "Both statements are correct: GSLV-F17 launched EOS-05 (GISAT-1A) and GSLV-F18 launched NVS-03 for the NavIC constellation."
+      },
+      {
+        "id": "q-20261205-18",
+        "format": "Direct Fact",
+        "topic": "Current Affairs · Science & Space",
+        "question": "A newly described lizard species named 'Mesalina bishnoi'—the first confirmed record of its genus in India—was discovered near Bikaner in which state?",
+        "options": [
+          "Gujarat",
+          "Rajasthan",
+          "Madhya Pradesh",
+          "Haryana"
+        ],
+        "answer": 1,
+        "explanation": "Mesalina bishnoi was discovered in the semi-desert area near Gajner in Bikaner, Rajasthan, honoring the conservationist Bishnoi community."
+      },
+      {
+        "id": "q-20261205-19",
+        "format": "Direct Fact",
+        "topic": "Current Affairs · Sports & Awards",
+        "question": "At the SVANidhi Samman Awards 2026, which state emerged as the top-performing Hilly/North-Eastern state under the PM SVANidhi scheme?",
+        "options": [
+          "Meghalaya",
+          "Assam",
+          "Sikkim",
+          "Himachal Pradesh"
+        ],
+        "answer": 1,
+        "explanation": "Assam was honored as the leading Hilly/North-Eastern state under PM SVANidhi, while MP, UP, and AP led among major states."
+      },
+      {
+        "id": "q-20261205-20",
+        "format": "Direct Fact",
+        "topic": "Current Affairs · Sports & Awards",
+        "question": "Which dairy cooperative introduced India's naturally degradable milk pouches starting in Delhi-NCR, and who won the 2026 Formula 1 Qatar Grand Prix?",
+        "options": [
+          "Amul & Max Verstappen",
+          "Mother Dairy & Kimi Antonelli",
+          "Nandini & Lewis Hamilton",
+          "Verka & Charles Leclerc"
+        ],
+        "answer": 1,
+        "explanation": "Mother Dairy rolled out naturally degradable milk pouches in Delhi-NCR, and Kimi Antonelli won the Formula 1 Qatar Grand Prix."
+      },
+      {
+        "id": "q-20261205-21",
+        "format": "Direct Fact",
+        "topic": "Static GK · Indian Polity",
+        "question": "Which writ is issued by a higher court to inquire into the legality of a person's claim to a public office?",
+        "options": [
+          "Habeas Corpus",
+          "Mandamus",
+          "Quo Warranto",
+          "Prohibition"
+        ],
+        "answer": 2,
+        "explanation": "Quo Warranto literally means 'by what authority' and prevents illegal usurpation of a public office."
+      },
+      {
+        "id": "q-20261205-22",
+        "format": "Direct Fact",
+        "topic": "Static GK · Indian Polity",
+        "question": "Which Constitutional Amendment Act added the 11th Fundamental Duty (education for children aged 6–14) and Article 21A?",
+        "options": [
+          "42nd Amendment (1976)",
+          "44th Amendment (1978)",
+          "73rd Amendment (1992)",
+          "86th Amendment (2002)"
+        ],
+        "answer": 3,
+        "explanation": "The 86th Constitutional Amendment Act, 2002 inserted Article 21A (Right to Education) and added the 11th Fundamental Duty under Article 51A(k)."
+      },
+      {
+        "id": "q-20261205-23",
+        "format": "Match the Following",
+        "topic": "Static GK · Indian Polity",
+        "question": "Match the DPSP Articles with their subject matter:\nA. Article 40 — 1. Uniform Civil Code\nB. Article 44 — 2. Organisation of Village Panchayats\nC. Article 50 — 3. International Peace and Security\nD. Article 51 — 4. Separation of Judiciary from Executive",
+        "options": [
+          "A-2, B-1, C-4, D-3",
+          "A-1, B-2, C-4, D-3",
+          "A-2, B-1, C-3, D-4",
+          "A-4, B-1, C-2, D-3"
+        ],
+        "answer": 0,
+        "explanation": "Art 40 = Village Panchayats, Art 44 = Uniform Civil Code, Art 50 = Separation of Judiciary from Executive, Art 51 = International Peace."
+      },
+      {
+        "id": "q-20261205-24",
+        "format": "Direct Fact",
+        "topic": "Static GK · Ancient History",
+        "question": "Which Indus Valley Civilization site in Gujarat is a UNESCO World Heritage Site famous for its three-part town layout and sophisticated water reservoirs?",
+        "options": [
+          "Lothal",
+          "Dholavira",
+          "Kalibangan",
+          "Banawali"
+        ],
+        "answer": 1,
+        "explanation": "Dholavira (in Kutch, Gujarat) was inscribed as a UNESCO World Heritage Site in 2021 and is renowned for its tripartite urban plan and water harvesting."
+      },
+      {
+        "id": "q-20261205-25",
+        "format": "Chronological Order",
+        "topic": "Static GK · Ancient History",
+        "question": "Arrange the venues of the Four Buddhist Councils in correct chronological order:\n1. Pataliputra\n2. Rajagriha\n3. Kundalvana (Kashmir)\n4. Vaishali",
+        "options": [
+          "2 → 4 → 1 → 3",
+          "2 → 1 → 4 → 3",
+          "4 → 2 → 1 → 3",
+          "1 → 2 → 4 → 3"
+        ],
+        "answer": 0,
+        "explanation": "The four Buddhist Councils were held at Rajagriha (1st), Vaishali (2nd), Pataliputra (3rd, under Ashoka), and Kundalvana in Kashmir (4th, under Kanishka)."
+      },
+      {
+        "id": "q-20261205-26",
+        "format": "Direct Fact",
+        "topic": "Static GK · Ancient History",
+        "question": "Who was the first scholar to decipher the Ashokan Brahmi edicts in 1837?",
+        "options": [
+          "Alexander Cunningham",
+          "John Marshall",
+          "James Prinsep",
+          "William Jones"
+        ],
+        "answer": 2,
+        "explanation": "James Prinsep, an officer of the East India Company mint, deciphered the Brahmi and Kharosthi scripts in 1837."
+      },
+      {
+        "id": "q-20261205-27",
+        "format": "Direct Fact",
+        "topic": "Static GK · Indian Geography",
+        "question": "Which mountain pass in Himachal Pradesh houses the Atal Tunnel, connecting Manali to Lahaul-Spiti valley?",
+        "options": [
+          "Zoji La",
+          "Rohtang Pass",
+          "Nathu La",
+          "Bomdi La"
+        ],
+        "answer": 1,
+        "explanation": "The Atal Tunnel (9.02 km) is built beneath the Rohtang Pass in the eastern Pir Panjal range of Himachal Pradesh."
+      },
+      {
+        "id": "q-20261205-28",
+        "format": "Statement-Based",
+        "topic": "Static GK · Indian Geography",
+        "question": "Consider the following statements about Indian soils:\n1. Khadar refers to new, fertile alluvial soil deposited annually by floods.\n2. Black (Regur) soil is rich in moisture retention and exhibits self-ploughing cracks in dry weather.\nWhich of the above is/are correct?",
+        "options": [
+          "1 only",
+          "2 only",
+          "Both 1 and 2",
+          "Neither 1 nor 2"
+        ],
+        "answer": 2,
+        "explanation": "Both statements are correct. Khadar is newer alluvium (Bhangar is older alluvium), and Regur/Black soil is ideal for cotton cultivation."
+      },
+      {
+        "id": "q-20261205-29",
+        "format": "Direct Fact",
+        "topic": "Static GK · Indian Geography",
+        "question": "The Tropic of Cancer (23.5°N) passes through 8 Indian states. Which of the following states does it NOT pass through?",
+        "options": [
+          "Jharkhand",
+          "Tripura",
+          "Odisha",
+          "Mizoram"
+        ],
+        "answer": 2,
+        "explanation": "The Tropic of Cancer passes through Gujarat, Rajasthan, MP, Chhattisgarh, Jharkhand, West Bengal, Tripura, and Mizoram — not Odisha."
+      },
+      {
+        "id": "q-20261205-30",
+        "format": "Match the Following",
+        "topic": "Static GK · General Science",
+        "question": "Match the Vitamins with their deficiency diseases:\nA. Vitamin A — 1. Scurvy\nB. Vitamin B1 — 2. Night Blindness\nC. Vitamin C — 3. Rickets\nD. Vitamin D — 4. Beriberi",
+        "options": [
+          "A-2, B-4, C-1, D-3",
+          "A-2, B-1, C-4, D-3",
+          "A-3, B-4, C-1, D-2",
+          "A-4, B-2, C-1, D-3"
+        ],
+        "answer": 0,
+        "explanation": "Vit A → Night Blindness, Vit B1 (Thiamine) → Beriberi, Vit C → Scurvy, Vit D → Rickets."
+      },
+      {
+        "id": "q-20261205-31",
+        "format": "Direct Fact",
+        "topic": "Static GK · General Science",
+        "question": "Kala-azar (Visceral Leishmaniasis) is a protozoan disease transmitted by the bite of which vector?",
+        "options": [
+          "Female Anopheles mosquito",
+          "Aedes aegypti mosquito",
+          "Sandfly",
+          "Tsetse fly"
+        ],
+        "answer": 2,
+        "explanation": "Kala-azar is caused by the protozoan Leishmania and transmitted by the female Phlebotomine sandfly."
+      },
+      {
+        "id": "q-20261205-32",
+        "format": "Direct Fact",
+        "topic": "Static GK · General Science",
+        "question": "Which blood group is known as the Universal Donor because its red blood cells lack both A and B antigens as well as the Rh factor?",
+        "options": [
+          "AB+",
+          "AB-",
+          "O+",
+          "O-"
+        ],
+        "answer": 3,
+        "explanation": "O-negative (O-) red blood cells lack A, B, and Rh(D) antigens, making O- the universal red-cell donor."
+      },
+      {
+        "id": "q-20261205-33",
+        "format": "Direct Fact",
+        "topic": "Static GK · Indian Economy",
+        "question": "Which economic situation is characterized by simultaneous high inflation, stagnant economic growth, and high unemployment?",
+        "options": [
+          "Deflation",
+          "Disinflation",
+          "Stagflation",
+          "Reflation"
+        ],
+        "answer": 2,
+        "explanation": "Stagflation combines economic stagnation (slow growth + high unemployment) with persistent high inflation."
+      },
+      {
+        "id": "q-20261205-34",
+        "format": "Direct Fact",
+        "topic": "Static GK · Indian Economy",
+        "question": "Under India's monetary framework, which reserve ratio must commercial banks maintain strictly in cash with the RBI, earning zero interest?",
+        "options": [
+          "Statutory Liquidity Ratio (SLR)",
+          "Cash Reserve Ratio (CRR)",
+          "Repo Rate",
+          "Marginal Standing Facility (MSF)"
+        ],
+        "answer": 1,
+        "explanation": "CRR is the percentage of Net Demand and Time Liabilities (NDTL) banks must hold in cash with the RBI without earning interest."
+      },
+      {
+        "id": "q-20261205-35",
+        "format": "Direct Fact",
+        "topic": "Static GK · Indian Economy",
+        "question": "Which Constitutional Article provides for the establishment of the Goods and Services Tax (GST) Council chaired by the Union Finance Minister?",
+        "options": [
+          "Article 265",
+          "Article 279A",
+          "Article 280",
+          "Article 300A"
+        ],
+        "answer": 1,
+        "explanation": "Article 279A was inserted by the 101st Constitutional Amendment Act (2016) to constitute the GST Council."
+      },
+      {
+        "id": "q-20261205-36",
+        "format": "Direct Fact",
+        "topic": "Static GK · Defence & Space",
+        "question": "Which shipyard constructed INS Vikrant (IAC-1), India's first indigenously built aircraft carrier?",
+        "options": [
+          "Mazagon Dock Shipbuilders, Mumbai",
+          "Garden Reach Shipbuilders, Kolkata",
+          "Cochin Shipyard Limited, Kochi",
+          "Hindustan Shipyard Limited, Visakhapatnam"
+        ],
+        "answer": 2,
+        "explanation": "INS Vikrant (IAC-1) was designed by the Warship Design Bureau and built by Cochin Shipyard Limited in Kochi, Kerala."
+      },
+      {
+        "id": "q-20261205-37",
+        "format": "Direct Fact",
+        "topic": "Static GK · Defence & Space",
+        "question": "In the Integrated Guided Missile Development Programme (IGMDP), which missile is India's third-generation 'fire-and-forget' anti-tank guided missile?",
+        "options": [
+          "Akash",
+          "Nag",
+          "Trishul",
+          "Prithvi"
+        ],
+        "answer": 1,
+        "explanation": "Nag (along with its helicopter-launched version Helina/Dhruvastra) is India's fire-and-forget anti-tank guided missile."
+      },
+      {
+        "id": "q-20261205-38",
+        "format": "Chronological Order",
+        "topic": "Static GK · Defence & Space",
+        "question": "Arrange the following landmark ISRO missions in chronological order of their launch:\n1. Mangalyaan (Mars Orbiter Mission)\n2. Aryabhata\n3. Chandrayaan-3\n4. Chandrayaan-1",
+        "options": [
+          "2 → 4 → 1 → 3",
+          "2 → 1 → 4 → 3",
+          "4 → 2 → 1 → 3",
+          "2 → 4 → 3 → 1"
+        ],
+        "answer": 0,
+        "explanation": "Aryabhata (1975) → Chandrayaan-1 (2008) → Mangalyaan (2013) → Chandrayaan-3 (2023)."
+      },
+      {
+        "id": "q-20261205-39",
+        "format": "Match the Following",
+        "topic": "Static GK · Art & Culture",
+        "question": "Match the Classical Dance forms with their states of origin:\nA. Kuchipudi — 1. Assam\nB. Sattriya — 2. Kerala\nC. Mohiniyattam — 3. Andhra Pradesh\nD. Odissi — 4. Odisha",
+        "options": [
+          "A-3, B-1, C-2, D-4",
+          "A-1, B-3, C-2, D-4",
+          "A-3, B-2, C-1, D-4",
+          "A-2, B-1, C-3, D-4"
+        ],
+        "answer": 0,
+        "explanation": "Kuchipudi → Andhra Pradesh, Sattriya → Assam, Mohiniyattam → Kerala, Odissi → Odisha."
+      },
+      {
+        "id": "q-20261205-40",
+        "format": "Direct Fact",
+        "topic": "Static GK · Art & Culture",
+        "question": "Which legendary Indian musician is celebrated worldwide as a maestro of the Santoor?",
+        "options": [
+          "Ustad Amjad Ali Khan",
+          "Pt. Hariprasad Chaurasia",
+          "Pt. Shivkumar Sharma",
+          "Ustad Bismillah Khan"
+        ],
+        "answer": 2,
+        "explanation": "Pt. Shivkumar Sharma popularized the Kashmiri Santoor on the classical concert stage; Amjad Ali Khan plays Sarod, Hariprasad Chaurasia plays Flute, and Bismillah Khan played Shehnai."
+      },
+      {
+        "id": "q-20261205-41",
+        "format": "Direct Fact",
+        "topic": "Static GK · Art & Culture",
+        "question": "Warli tribal art, characterized by geometric stick figures painted with white rice paste on mud walls, originates from which Indian state?",
+        "options": [
+          "Bihar",
+          "Maharashtra",
+          "Rajasthan",
+          "Odisha"
+        ],
+        "answer": 1,
+        "explanation": "Warli painting is a traditional tribal art form of the Warli tribe in Maharashtra (especially Palghar/Thane regions)."
+      },
+      {
+        "id": "q-20261205-42",
+        "format": "Direct Fact",
+        "topic": "Static GK · International Organizations",
+        "question": "Which of the following international organizations is headquartered in Nairobi, Kenya?",
+        "options": [
+          "Food and Agriculture Organization (FAO)",
+          "United Nations Environment Programme (UNEP)",
+          "International Atomic Energy Agency (IAEA)",
+          "World Trade Organization (WTO)"
+        ],
+        "answer": 1,
+        "explanation": "UNEP (and UN-Habitat) is headquartered in Nairobi, Kenya; FAO is in Rome, IAEA in Vienna, and WTO in Geneva."
+      },
+      {
+        "id": "q-20261205-43",
+        "format": "Statement-Based",
+        "topic": "Static GK · International Organizations",
+        "question": "Consider the following statements:\n1. The International Solar Alliance (ISA) is headquartered in Gurugram, Haryana.\n2. India is a full member of both SCO and BIMSTEC, but not a full member of ASEAN.\nWhich of the statements given above is/are correct?",
+        "options": [
+          "1 only",
+          "2 only",
+          "Both 1 and 2",
+          "Neither 1 nor 2"
+        ],
+        "answer": 2,
+        "explanation": "Both statements are correct. ISA is headquartered in Gurugram; India is a full member of SCO & BIMSTEC and a Comprehensive Strategic Partner of ASEAN."
+      },
+      {
+        "id": "q-20261205-44",
+        "format": "Direct Fact",
+        "topic": "Static GK · International Organizations",
+        "question": "Which currency was added as the fifth currency to the IMF's Special Drawing Rights (SDR) basket alongside USD, Euro, Yen, and British Pound?",
+        "options": [
+          "Indian Rupee",
+          "Chinese Renminbi (Yuan)",
+          "Swiss Franc",
+          "Russian Ruble"
+        ],
+        "answer": 1,
+        "explanation": "The Chinese Renminbi (CNY) joined the IMF SDR basket in October 2016 alongside USD, EUR, JPY, and GBP."
+      },
+      {
+        "id": "q-20261205-45",
+        "format": "Direct Fact",
+        "topic": "Static GK · Important Days & Awards",
+        "question": "Good Governance Day (Sushasan Diwas) is observed across India on 25 December to mark the birth anniversary of which former Prime Minister?",
+        "options": [
+          "Chaudhary Charan Singh",
+          "Atal Bihari Vajpayee",
+          "Lal Bahadur Shastri",
+          "P.V. Narasimha Rao"
+        ],
+        "answer": 1,
+        "explanation": "25 December is Good Governance Day (Atal Bihari Vajpayee's birth anniversary); 23 December is Kisan Diwas (Chaudhary Charan Singh)."
+      },
+      {
+        "id": "q-20261205-46",
+        "format": "Direct Fact",
+        "topic": "Static GK · Important Days & Awards",
+        "question": "Who was the first Asian to win a Nobel Prize (Literature, 1913) for his collection of poems 'Gitanjali'?",
+        "options": [
+          "C.V. Raman",
+          "Rabindranath Tagore",
+          "Amartya Sen",
+          "Subrahmanyan Chandrasekhar"
+        ],
+        "answer": 1,
+        "explanation": "Gurudev Rabindranath Tagore won the 1913 Nobel Prize in Literature, becoming the first non-European and first Asian Nobel laureate."
+      },
+      {
+        "id": "q-20261205-47",
+        "format": "Direct Fact",
+        "topic": "Static GK · Important Days & Awards",
+        "question": "Which two non-Indian nationals have been conferred the Bharat Ratna, India's highest civilian award?",
+        "options": [
+          "Mother Teresa and Dalai Lama",
+          "Khan Abdul Ghaffar Khan and Nelson Mandela",
+          "Martin Luther King Jr. and Nelson Mandela",
+          "Sheikh Mujibur Rahman and Khan Abdul Ghaffar Khan"
+        ],
+        "answer": 1,
+        "explanation": "Khan Abdul Ghaffar Khan (1987) and Nelson Mandela (1990) are the two foreign nationals honored with the Bharat Ratna (Mother Teresa was a naturalized Indian citizen)."
+      },
+      {
+        "id": "q-20261205-48",
+        "format": "Direct Fact",
+        "topic": "Static GK · Emerging Tech",
+        "question": "Which phenomenon allows a quantum bit (Qubit) to represent both 0 and 1 simultaneously until measured?",
+        "options": [
+          "Refraction",
+          "Superposition",
+          "Diffraction",
+          "Induction"
+        ],
+        "answer": 1,
+        "explanation": "Quantum superposition allows a qubit to exist in a linear combination of |0⟩ and |1⟩ states simultaneously."
+      },
+      {
+        "id": "q-20261205-49",
+        "format": "Direct Fact",
+        "topic": "Static GK · Emerging Tech",
+        "question": "Who led the C-DAC team that developed PARAM 8000 (1991), widely recognized as India's first indigenous supercomputer?",
+        "options": [
+          "Dr. A.P.J. Abdul Kalam",
+          "Dr. Vijay P. Bhatkar",
+          "Dr. Homi J. Bhabha",
+          "Dr. Sam Pitroda"
+        ],
+        "answer": 1,
+        "explanation": "Dr. Vijay P. Bhatkar led C-DAC (Pune) in developing PARAM 8000 in 1991."
+      },
+      {
+        "id": "q-20261205-50",
+        "format": "Assertion & Reason",
+        "topic": "Static GK · Emerging Tech",
+        "question": "Assertion (A): Unified Payments Interface (UPI) is part of the payments layer of India Stack.\nReason (R): UPI was developed by NPCI to enable instant, 24x7 interoperable bank-to-bank transfers via mobile devices.",
+        "options": [
+          "Both A and R are true, and R is the correct explanation of A",
+          "Both A and R are true, but R is not the correct explanation of A",
+          "A is true, but R is false",
+          "A is false, but R is true"
+        ],
+        "answer": 0,
+        "explanation": "Both statements are true and R correctly explains why UPI serves as the core payments layer of India's Digital Public Infrastructure."
+      }
+    ]
+  },
+  {
     date: "2026-11-22",
     displayDate: "22 Nov 2026",
     theme: "Project Cheetah, Core Growth 10.9%, FICCI Sports Awards, SCO Forum & Harimau Shakti",

@@ -47,14 +47,33 @@
     document.getElementById("themeToggle").textContent = state.dark ? "☀️" : "🌙";
   }
 
+  function getTodayISO() {
+    const now = new Date();
+    const year = now.getFullYear();
+    const month = String(now.getMonth() + 1).padStart(2, "0");
+    const day = String(now.getDate()).padStart(2, "0");
+    return `${year}-${month}-${day}`;
+  }
+
   // Init controls
   function initDaySelect() {
     const sel = document.getElementById("daySelect");
     sel.innerHTML = "";
+    const todayISO = getTodayISO();
+    const todayIndex = modules.findIndex((m) => m.date === todayISO);
+    if (todayIndex !== -1) {
+      currentDayIndex = todayIndex;
+    }
     modules.forEach((m, idx) => {
       const opt = document.createElement("option");
       opt.value = idx;
-      opt.textContent = idx === 0 ? `Today · ${m.displayDate}` : m.displayDate;
+      if (m.date === todayISO) {
+        opt.textContent = `Today · ${m.displayDate}`;
+      } else if (idx === 0) {
+        opt.textContent = `Latest · ${m.displayDate}`;
+      } else {
+        opt.textContent = m.displayDate;
+      }
       sel.appendChild(opt);
     });
     sel.value = currentDayIndex;
@@ -520,10 +539,21 @@
     renderAll();
   });
 
+  function renderTodayDate() {
+    const el = document.getElementById("todayDateDisplay");
+    if (!el) return;
+    el.textContent = new Date().toLocaleDateString("en-IN", {
+      day: "numeric",
+      month: "short",
+      year: "numeric"
+    });
+  }
+
   // Boot
   applyTheme();
+  renderTodayDate();
   initDaySelect();
   initTabs();
-  if (modules.length) markDayActive(modules[0].date);
+  if (modules.length) markDayActive(currentModule().date);
   renderAll();
 })();
