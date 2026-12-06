@@ -2,42 +2,182 @@
   const modules = window.CUET_MODULES || [];
   const STORAGE_KEY = "cuet_daily_prep_v1";
 
+  const RANKS = [
+    { name: "Aspirant", icon: "🌱", minXP: 0 },
+    { name: "Scholar", icon: "📖", minXP: 100 },
+    { name: "Challenger", icon: "⚡", minXP: 300 },
+    { name: "Achiever", icon: "🏆", minXP: 600 },
+    { name: "CUET Topper", icon: "👑", minXP: 1000 }
+  ];
+
   const defaultState = {
     dark: false,
     readIds: {},
     savedItems: {}, // id -> { id, date, type, title, detail }
     quizResults: {}, // date -> { answers: {}, submitted: bool, score: number, correct: number, wrong: number }
-    activeDays: []
+    activeDays: [],
+    xp: 0,
+    xpClaimed: {}, // key -> true
+    activityLog: {}, // YYYY-MM-DD -> action count
+    srsCards: {}, // fcId -> { id, q, a, tag, sectionTitle, date, rating: 'hard'|'good'|'easy', updatedAt }
+    wrongQuestions: {} // qId -> { id, date, topic, format, question, options, answer, explanation }
   };
 
   let state = loadState();
   let currentDayIndex = 0;
   let activeCategory = "All";
-  let quizMode = "practice"; // 'practice' | 'exam'
+  let quizMode = "practice"; // 'practice' | 'exam' | 'cbt' | 'rapid' | 'mistakes'
   let timerId = null;
-  let secondsLeft = 20 * 60;
+  let secondsLeft = 50 * 60;
+
+  // NTA CBT session state (per active day)
+  let cbtIndex = 0;
+  let cbtVisited = {};
+  let cbtReview = {};
+
+  // Rapid Fire session state
+  let rapidSession = null; // { questions, index, answers, submitted, qSeconds, timerId }
+
+  // Mistakes-Only Re-test session state
+  let mistakesSession = null; // { questions, answers, masteredCount }
+
+  // Audio Listen Mode state
+  let speakingCardId = null;
+  let listenAllQueue = [];
+  let isListeningAll = false;
+
+  // Toast timer
+  let toastTimer = null;
 
   function loadState() {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
-      return raw ? { ...defaultState, ...JSON.parse(raw) } : { ...defaultState };
+      if (!raw) return cloneDefaultState();
+      const parsed = JSON.parse(raw);
+      return {
+        ...cloneDefaultState(),
+        ...parsed,
+        readIds: parsed.readIds || {},
+        savedItems: parsed.savedItems || {},
+        quizResults: parsed.quizResults || {},
+        activeDays: Array.isArray(parsed.activeDays) ? parsed.activeDays : [],
+        xp: typeof parsed.xp === "number" ? parsed.xp : 0,
+        xpClaimed: parsed.xpClaimed || {},
+        activityLog: parsed.activityLog || {},
+        srsCards: parsed.srsCards || {},
+        wrongQuestions: parsed.wrongQuestions || {}
+      };
     } catch {
-      return { ...defaultState };
+      return cloneDefaultState();
     }
   }
 
+  function cloneDefaultState() {
+    return {
+      dark: false,
+      readIds: {},
+      savedItems: {},
+      quizResults: {},
+      activeDays: [],
+      xp: 0,
+      xpClaimed: {},
+      activityLog: {},
+      srsCards: {},
+      wrongQuestions: {}
+    };
+  }
+
   function saveState() {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch {
+      // Ignore storage quota errors
+    }
+  }
+
+  function getTodayISO() {
+    const now = new Date();
+    const year = now.getFullYear();
+    const month = String(now.getMonth() + 1).padStart(2, "0");
+    const day = String(now.getDate()).padStart(2, "0");
+    return `${year}-${month}-${day}`;
   }
 
   function currentModule() {
     return modules[currentDayIndex] || modules[0];
   }
 
+  function showToast(msg) {
+    const el = document.getElementById("toast");
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.remove("hidden");
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      el.classList.add("hidden");
+    }, 2600);
+  }
+
+  function logActivity(units = 1) {
+    const today = getTodayISO();
+    state.activityLog[today] = (state.activityLog[today] || 0) + units;
+    if (!state.activeDays.includes(today)) {
+      state.activeDays.push(today);
+    }
+  }
+
+  function getRankInfo(xp) {
+    let current = RANKS[0];
+    let next = null;
+    for (let i = 0; i < RANKS.length; i++) {
+      if (xp >= RANKS[i].minXP) {
+        current = RANKS[i];
+        next = RANKS[i + 1] || null;
+      }
+    }
+    return { current, next };
+  }
+
+  function awardXP(claimKey, amount, reason) {
+    if (claimKey && state.xpClaimed[claimKey]) return false;
+    const prevRank = getRankInfo(state.xp).current.name;
+    state.xp += amount;
+    if (claimKey) state.xpClaimed[claimKey] = true;
+    logActivity(1);
+    const newRank = getRankInfo(state.xp).current;
+    saveState();
+    if (newRank.name !== prevRank) {
+      showToast(`🎉 +${amount} XP! Rank Up: ${newRank.icon} ${newRank.name}!`);
+    } else {
+      showToast(`⭐ +${amount} XP · ${reason}`);
+    }
+    return true;
+  }
+
   function markDayActive(dateStr) {
-    if (!state.activeDays.includes(dateStr)) {
-      state.activeDays.push(dateStr);
-      saveState();
+    const d = dateStr || getTodayISO();
+    if (!state.activeDays.includes(d)) {
+      state.activeDays.push(d);
+    }
+    logActivity(1);
+    saveState();
+  }
+
+  function recordQuestionOutcome(q, userAns, modDate) {
+    if (userAns === undefined) return;
+    if (userAns !== q.answer) {
+      state.wrongQuestions[q.id] = {
+        id: q.id,
+        date: modDate || currentModule().displayDate,
+        topic: q.topic,
+        format: q.format,
+        question: q.question,
+        options: q.options,
+        answer: q.answer,
+        explanation: q.explanation
+      };
+    } else if (state.wrongQuestions[q.id]) {
+      delete state.wrongQuestions[q.id];
     }
   }
 
@@ -47,12 +187,100 @@
     document.getElementById("themeToggle").textContent = state.dark ? "☀️" : "🌙";
   }
 
-  function getTodayISO() {
-    const now = new Date();
-    const year = now.getFullYear();
-    const month = String(now.getMonth() + 1).padStart(2, "0");
-    const day = String(now.getDate()).padStart(2, "0");
-    return `${year}-${month}-${day}`;
+  // Audio Listen Mode (Web Speech API)
+  function stopAudio() {
+    isListeningAll = false;
+    listenAllQueue = [];
+    speakingCardId = null;
+    if ("speechSynthesis" in window) {
+      window.speechSynthesis.cancel();
+    }
+    updateAudioButtons();
+  }
+
+  function pickIndianVoice() {
+    if (!("speechSynthesis" in window)) return null;
+    const voices = window.speechSynthesis.getVoices() || [];
+    return (
+      voices.find((v) => v.lang && v.lang.toLowerCase().includes("en-in")) ||
+      voices.find((v) => v.lang && v.lang.toLowerCase().startsWith("en")) ||
+      null
+    );
+  }
+
+  function buildCardSpeechText(item) {
+    const pts = (item.keyPoints || []).join(". ");
+    return `${item.category}. ${item.title}. ${item.summary}. ${pts}. Exam tip: ${item.examTip}`;
+  }
+
+  function speakSingleItem(item, onFinished) {
+    if (!("speechSynthesis" in window)) {
+      showToast("🔇 Audio Listen Mode is not supported in this browser.");
+      return;
+    }
+    window.speechSynthesis.cancel();
+    const utter = new SpeechSynthesisUtterance(buildCardSpeechText(item));
+    const voice = pickIndianVoice();
+    if (voice) utter.voice = voice;
+    utter.lang = "en-IN";
+    utter.rate = 0.98;
+    speakingCardId = item.id;
+    updateAudioButtons();
+
+    utter.onend = () => {
+      if (speakingCardId === item.id) {
+        speakingCardId = null;
+        updateAudioButtons();
+        if (typeof onFinished === "function") onFinished();
+      }
+    };
+    utter.onerror = () => {
+      speakingCardId = null;
+      isListeningAll = false;
+      updateAudioButtons();
+    };
+    window.speechSynthesis.speak(utter);
+  }
+
+  function startListenAll(items) {
+    if (!("speechSynthesis" in window)) {
+      showToast("🔇 Audio Listen Mode is not supported in this browser.");
+      return;
+    }
+    if (!items.length) return;
+    stopAudio();
+    isListeningAll = true;
+    listenAllQueue = [...items];
+    updateAudioButtons();
+
+    const playNext = () => {
+      if (!isListeningAll || !listenAllQueue.length) {
+        stopAudio();
+        return;
+      }
+      const nextItem = listenAllQueue.shift();
+      const cardEl = document.querySelector(`[data-ca-card="${nextItem.id}"]`);
+      if (cardEl) cardEl.scrollIntoView({ behavior: "smooth", block: "center" });
+      speakSingleItem(nextItem, playNext);
+    };
+    playNext();
+  }
+
+  function updateAudioButtons() {
+    const listenAllBtn = document.getElementById("listenAllBtn");
+    if (listenAllBtn) {
+      listenAllBtn.textContent = isListeningAll ? "⏹️ Stop Audio" : "🎧 Listen All";
+      listenAllBtn.classList.toggle("speaking", isListeningAll);
+    }
+    document.querySelectorAll("[data-listen]").forEach((btn) => {
+      const id = btn.dataset.listen;
+      const active = speakingCardId === id;
+      btn.textContent = active ? "⏹️ Stop" : "🔊 Listen";
+      btn.classList.toggle("speaking", active);
+    });
+    document.querySelectorAll("[data-ca-card]").forEach((card) => {
+      card.classList.toggle("is-speaking", card.dataset.caCard === speakingCardId);
+    });
   }
 
   // Init controls
@@ -80,7 +308,12 @@
     sel.addEventListener("change", (e) => {
       currentDayIndex = Number(e.target.value);
       activeCategory = "All";
+      cbtIndex = 0;
+      cbtVisited = {};
+      cbtReview = {};
       stopTimer();
+      stopRapidTimer();
+      stopAudio();
       renderAll();
     });
   }
@@ -88,10 +321,14 @@
   function initTabs() {
     document.querySelectorAll(".tab-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
+        if (btn.dataset.tab !== "current-affairs") stopAudio();
         document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
         document.querySelectorAll(".tab-panel").forEach((p) => p.classList.remove("active"));
         btn.classList.add("active");
         document.getElementById(`tab-${btn.dataset.tab}`).classList.add("active");
+        if (btn.dataset.tab === "saved") {
+          renderSaved();
+        }
       });
     });
   }
@@ -104,11 +341,22 @@
     document.getElementById("readCount").textContent = `${readCA}/${totalCA}`;
     document.getElementById("savedCount").textContent = Object.keys(state.savedItems).length;
 
+    const { current } = getRankInfo(state.xp);
+    const xpEl = document.getElementById("xpDisplay");
+    const rankEl = document.getElementById("rankDisplay");
+    if (xpEl) xpEl.textContent = `${state.xp} XP`;
+    if (rankEl) rankEl.textContent = `${current.icon} ${current.name}`;
+
+    const mistakesBadge = document.getElementById("mistakesCountBadge");
+    if (mistakesBadge) {
+      mistakesBadge.textContent = Object.keys(state.wrongQuestions).length;
+    }
+
     const scores = Object.entries(state.quizResults)
       .filter(([, r]) => r.submitted)
       .map(([date, r]) => {
         const m = modules.find((x) => x.date === date);
-        const max = (m ? m.questions.length : 25) * 5;
+        const max = (m ? m.questions.length : 50) * 5;
         return { score: r.score, max };
       });
     if (scores.length) {
@@ -120,6 +368,13 @@
   }
 
   // Current Affairs
+  function getFilteredCA() {
+    const mod = currentModule();
+    return activeCategory === "All"
+      ? mod.currentAffairs
+      : mod.currentAffairs.filter((c) => c.category === activeCategory);
+  }
+
   function renderCurrentAffairs() {
     const mod = currentModule();
     document.getElementById("caTitle").textContent = `Current Affairs · ${mod.displayDate}`;
@@ -134,6 +389,7 @@
       btn.textContent = cat;
       btn.addEventListener("click", () => {
         activeCategory = cat;
+        stopAudio();
         renderCurrentAffairs();
       });
       filterRow.appendChild(btn);
@@ -141,16 +397,15 @@
 
     const list = document.getElementById("caList");
     list.innerHTML = "";
-    const filtered =
-      activeCategory === "All"
-        ? mod.currentAffairs
-        : mod.currentAffairs.filter((c) => c.category === activeCategory);
+    const filtered = getFilteredCA();
 
     filtered.forEach((item) => {
       const isRead = !!state.readIds[item.id];
       const isSaved = !!state.savedItems[item.id];
+      const isSpeaking = speakingCardId === item.id;
       const card = document.createElement("article");
-      card.className = `card ${isRead ? "is-read" : ""}`;
+      card.className = `card ${isRead ? "is-read" : ""} ${isSpeaking ? "is-speaking" : ""}`;
+      card.dataset.caCard = item.id;
       card.innerHTML = `
         <div class="card-top">
           <span class="badge">${item.category}</span>
@@ -166,7 +421,10 @@
         <div class="exam-tip"><strong>🎯 CUET Exam Tip:</strong> ${item.examTip}</div>
         <div class="card-actions">
           <button class="mini-btn ${isRead ? "active" : ""}" data-read="${item.id}">
-            ${isRead ? "✓ Marked Read" : "Mark as Read"}
+            ${isRead ? "✓ Marked Read" : "Mark as Read (+10 XP)"}
+          </button>
+          <button class="mini-btn audio-btn ${isSpeaking ? "speaking" : ""}" data-listen="${item.id}">
+            ${isSpeaking ? "⏹️ Stop" : "🔊 Listen"}
           </button>
           <button class="mini-btn ${isSaved ? "saved" : ""}" data-save="${item.id}">
             ${isSaved ? "🔖 Saved" : "Save for Revision"}
@@ -175,11 +433,25 @@
       `;
 
       card.querySelector(`[data-read]`).addEventListener("click", () => {
-        state.readIds[item.id] = !state.readIds[item.id];
+        const nowRead = !state.readIds[item.id];
+        state.readIds[item.id] = nowRead;
+        if (nowRead) {
+          awardXP(`read:${item.id}`, 10, "News Read");
+        }
         markDayActive(mod.date);
         saveState();
         renderCurrentAffairs();
         updateStats();
+      });
+
+      card.querySelector(`[data-listen]`).addEventListener("click", () => {
+        if (speakingCardId === item.id) {
+          stopAudio();
+        } else {
+          isListeningAll = false;
+          listenAllQueue = [];
+          speakSingleItem(item);
+        }
       });
 
       card.querySelector(`[data-save]`).addEventListener("click", () => {
@@ -202,9 +474,17 @@
 
       list.appendChild(card);
     });
+    updateAudioButtons();
   }
 
-  // Static GK
+  // Static GK with Spaced Repetition Flashcards
+  function ratingLabel(rating) {
+    if (rating === "hard") return "🔴 Hard (Due in Revision)";
+    if (rating === "good") return "🟡 Good (In Queue)";
+    if (rating === "easy") return "🟢 Mastered";
+    return "";
+  }
+
   function renderStaticGK() {
     const mod = currentModule();
     const container = document.getElementById("gkContainer");
@@ -226,31 +506,82 @@
         <ul class="gk-points">
           ${sec.points.map((p) => `<li>${p}</li>`).join("")}
         </ul>
-        <h4 style="margin:14px 0 6px;">⚡ Quick Flashcards (Tap to flip)</h4>
+        <h4 style="margin:14px 0 6px;">⚡ Spaced Repetition Flashcards (Tap to flip · +5 XP)</h4>
         <div class="flashcard-grid">
           ${sec.flashcards
-            .map(
-              (fc, fIdx) => `
-            <div class="flashcard" data-fc="${sec.id}-${fIdx}">
-              <div class="flashcard-label">Question (Tap to reveal)</div>
+            .map((fc, fIdx) => {
+              const fcId = `${sec.id}-${fIdx}`;
+              const srs = state.srsCards[fcId];
+              const badgeHtml = srs
+                ? `<span class="srs-pill srs-${srs.rating}">${ratingLabel(srs.rating)}</span>`
+                : "";
+              return `
+            <div class="flashcard ${srs ? `srs-border-${srs.rating}` : ""}" data-fc="${fcId}">
+              <div class="flashcard-head">
+                <div class="flashcard-label">Question (Tap to reveal)</div>
+                ${badgeHtml}
+              </div>
               <div class="fc-body">${fc.q}</div>
+              <div class="srs-actions hidden">
+                <span class="srs-prompt">How well did you recall this?</span>
+                <div class="srs-btn-row">
+                  <button class="srs-btn hard" data-rate="hard">Hard</button>
+                  <button class="srs-btn good" data-rate="good">Good</button>
+                  <button class="srs-btn easy" data-rate="easy">Easy</button>
+                </div>
+              </div>
             </div>
-          `
-            )
+          `;
+            })
             .join("")}
         </div>
       `;
 
       card.querySelectorAll(".flashcard").forEach((el, fIdx) => {
+        const fcId = `${sec.id}-${fIdx}`;
+        const fcData = sec.flashcards[fIdx];
         let flipped = false;
         el.addEventListener("click", () => {
           flipped = !flipped;
+          el.classList.toggle("is-flipped", flipped);
           el.querySelector(".flashcard-label").textContent = flipped
-            ? "Answer (Tap to hide)"
+            ? "Answer (Rate below or tap to hide)"
             : "Question (Tap to reveal)";
-          el.querySelector(".fc-body").textContent = flipped
-            ? sec.flashcards[fIdx].a
-            : sec.flashcards[fIdx].q;
+          el.querySelector(".fc-body").textContent = flipped ? fcData.a : fcData.q;
+          el.querySelector(".srs-actions").classList.toggle("hidden", !flipped);
+          if (flipped) {
+            awardXP(`fc:${fcId}`, 5, "Flashcard Flipped");
+            updateStats();
+          }
+        });
+
+        el.querySelectorAll("[data-rate]").forEach((rateBtn) => {
+          rateBtn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            const rating = rateBtn.dataset.rate;
+            state.srsCards[fcId] = {
+              id: fcId,
+              q: fcData.q,
+              a: fcData.a,
+              tag: sec.tag,
+              sectionTitle: sec.title,
+              date: mod.displayDate,
+              rating,
+              updatedAt: Date.now()
+            };
+            logActivity(1);
+            saveState();
+            showToast(
+              rating === "easy"
+                ? "🟢 Marked Mastered! Removed from Revision queue."
+                : rating === "hard"
+                ? "🔴 Added to Spaced Repetition Queue in Revision tab."
+                : "🟡 Saved as Good — will appear in Revision queue."
+            );
+            renderStaticGK();
+            renderSaved();
+            updateStats();
+          });
         });
       });
 
@@ -276,7 +607,102 @@
     });
   }
 
-  // Quiz
+  // Category-Wise Accuracy & Shareable Scorecards
+  function normalizeTopic(topic) {
+    if (!topic) return "General";
+    const parts = topic.split("·");
+    return parts.length > 1 ? parts[1].trim() : topic.trim();
+  }
+
+  function renderCategoryBreakdownHTML(questions, answers) {
+    const buckets = {};
+    questions.forEach((q) => {
+      const cat = normalizeTopic(q.topic);
+      if (!buckets[cat]) buckets[cat] = { total: 0, attempted: 0, correct: 0 };
+      buckets[cat].total++;
+      const ans = answers[q.id];
+      if (ans !== undefined) {
+        buckets[cat].attempted++;
+        if (ans === q.answer) buckets[cat].correct++;
+      }
+    });
+
+    const rows = Object.entries(buckets)
+      .filter(([, b]) => b.attempted > 0)
+      .map(([cat, b]) => {
+        const pct = Math.round((b.correct / b.attempted) * 100);
+        return { cat, ...b, pct };
+      })
+      .sort((a, b) => a.pct - b.pct);
+
+    if (!rows.length) return "";
+
+    return `
+      <div class="cat-breakdown">
+        <h4>📊 Subject-Wise Accuracy (Weakest → Strongest)</h4>
+        <div class="cat-bars">
+          ${rows
+            .map((r) => {
+              const level = r.pct >= 75 ? "strong" : r.pct >= 50 ? "mid" : "weak";
+              const tag = r.pct >= 75 ? "Strong" : r.pct >= 50 ? "Average" : "Needs Focus";
+              return `
+                <div class="cat-row">
+                  <div class="cat-row-head">
+                    <span><strong>${r.cat}</strong> (${r.correct}/${r.attempted})</span>
+                    <span class="cat-pct ${level}">${r.pct}% · ${tag}</span>
+                  </div>
+                  <div class="cat-track">
+                    <div class="cat-fill ${level}" style="width:${r.pct}%"></div>
+                  </div>
+                </div>
+              `;
+            })
+            .join("")}
+        </div>
+      </div>
+    `;
+  }
+
+  function shareScorecard({ modeLabel, dateLabel, score, maxScore, correct, wrong, skipped }) {
+    const attempted = correct + wrong;
+    const accuracy = attempted ? Math.round((correct / attempted) * 100) : 0;
+    const { current } = getRankInfo(state.xp);
+    const streak = state.activeDays.length || 1;
+    const text = [
+      `🎯 UG Daily Prep — ${modeLabel} (${dateLabel})`,
+      `📊 Score: ${score}/${maxScore} (${accuracy}% Accuracy)`,
+      `✅ Correct: ${correct} | ❌ Wrong: ${wrong} | ⏭️ Skipped: ${skipped}`,
+      `🔥 Streak: ${streak}d | ⭐ ${state.xp} XP (${current.icon} ${current.name})`,
+      `Can you beat my score today? 💪`
+    ].join("\n");
+
+    if (navigator.share) {
+      navigator
+        .share({ title: "UG Daily Prep Scorecard", text })
+        .catch(() => copyTextFallback(text));
+    } else {
+      copyTextFallback(text);
+    }
+  }
+
+  function copyTextFallback(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard
+        .writeText(text)
+        .then(() => showToast("📋 Scorecard copied! Paste in WhatsApp/Telegram to share."))
+        .catch(() => showToast("📋 Copy failed — please copy manually."));
+    } else {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+      showToast("📋 Scorecard copied! Paste in WhatsApp/Telegram to share.");
+    }
+  }
+
+  // Quiz State & Timers
   function getDayQuizState() {
     const mod = currentModule();
     if (!state.quizResults[mod.date]) {
@@ -298,10 +724,17 @@
     }
   }
 
+  function stopRapidTimer() {
+    if (rapidSession && rapidSession.timerId) {
+      clearInterval(rapidSession.timerId);
+      rapidSession.timerId = null;
+    }
+  }
+
   function startTimer() {
     stopTimer();
     const mod = currentModule();
-    secondsLeft = (mod.questions ? mod.questions.length : 25) * 60;
+    secondsLeft = (mod.questions ? mod.questions.length : 50) * 60;
     updateTimerText();
     timerId = setInterval(() => {
       secondsLeft--;
@@ -328,6 +761,7 @@
     mod.questions.forEach((q) => {
       const ans = qState.answers[q.id];
       if (ans !== undefined) {
+        recordQuestionOutcome(q, ans, mod.displayDate);
         if (ans === q.answer) correct++;
         else wrong++;
       }
@@ -336,6 +770,7 @@
     qState.correct = correct;
     qState.wrong = wrong;
     qState.score = correct * 5 - wrong * 1;
+    awardXP(`quiz:${mod.date}`, 50, "Test Completed");
     markDayActive(mod.date);
     saveState();
     renderQuiz();
@@ -343,27 +778,185 @@
     updateStats();
   }
 
+  // Rapid Fire Mode (10 random MCQs across all days, 30s per question)
+  function startRapidFire() {
+    stopTimer();
+    stopRapidTimer();
+    const pool = [];
+    modules.forEach((m) => {
+      (m.questions || []).forEach((q) => {
+        pool.push({ ...q, _date: m.displayDate });
+      });
+    });
+    // Fisher-Yates shuffle
+    for (let i = pool.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [pool[i], pool[j]] = [pool[j], pool[i]];
+    }
+    const picked = pool.slice(0, 10);
+    rapidSession = {
+      questions: picked,
+      index: 0,
+      answers: {},
+      submitted: false,
+      qSeconds: 30,
+      timerId: null
+    };
+    startRapidQuestionTimer();
+    renderQuiz();
+  }
+
+  function startRapidQuestionTimer() {
+    stopRapidTimer();
+    if (!rapidSession || rapidSession.submitted) return;
+    rapidSession.qSeconds = 30;
+    rapidSession.timerId = setInterval(() => {
+      if (!rapidSession || rapidSession.submitted) {
+        stopRapidTimer();
+        return;
+      }
+      rapidSession.qSeconds--;
+      const tEl = document.getElementById("rapidCountdown");
+      const barEl = document.getElementById("rapidProgressFill");
+      if (tEl) tEl.textContent = `${rapidSession.qSeconds}s`;
+      if (barEl) barEl.style.width = `${(rapidSession.qSeconds / 30) * 100}%`;
+
+      if (rapidSession.qSeconds <= 0) {
+        advanceRapidFire();
+      }
+    }, 1000);
+  }
+
+  function advanceRapidFire() {
+    stopRapidTimer();
+    if (!rapidSession) return;
+    if (rapidSession.index < rapidSession.questions.length - 1) {
+      rapidSession.index++;
+      startRapidQuestionTimer();
+      renderQuiz();
+    } else {
+      finishRapidFire();
+    }
+  }
+
+  function finishRapidFire() {
+    stopRapidTimer();
+    if (!rapidSession || rapidSession.submitted) return;
+    rapidSession.submitted = true;
+    rapidSession.questions.forEach((q) => {
+      const ans = rapidSession.answers[q.id];
+      if (ans !== undefined) {
+        recordQuestionOutcome(q, ans, q._date);
+      }
+    });
+    awardXP(`rapid:${getTodayISO()}:${Date.now()}`, 50, "Rapid Fire Finished");
+    saveState();
+    renderQuiz();
+    renderSaved();
+    updateStats();
+  }
+
+  // Mistakes-Only Re-test Mode
+  function startMistakesMode() {
+    stopTimer();
+    stopRapidTimer();
+    const list = Object.values(state.wrongQuestions);
+    mistakesSession = {
+      questions: list,
+      answers: {},
+      masteredCount: 0
+    };
+    renderQuiz();
+  }
+
+  // Quiz Rendering Dispatcher
   function renderQuiz() {
     const mod = currentModule();
     const qState = getDayQuizState();
 
     document.getElementById("practiceModeBtn").classList.toggle("active", quizMode === "practice");
     document.getElementById("examModeBtn").classList.toggle("active", quizMode === "exam");
-    document.getElementById("examBar").classList.toggle("hidden", quizMode !== "exam");
+    document.getElementById("cbtModeBtn").classList.toggle("active", quizMode === "cbt");
+    document.getElementById("rapidFireBtn").classList.toggle("active", quizMode === "rapid");
+    document.getElementById("mistakesModeBtn").classList.toggle("active", quizMode === "mistakes");
 
+    const showExamBar = quizMode === "exam" || quizMode === "cbt";
+    document.getElementById("examBar").classList.toggle("hidden", !showExamBar);
+    document.getElementById("cbtLegend").classList.toggle("hidden", quizMode !== "cbt");
+
+    const heading = document.getElementById("quizHeading");
+    const subheading = document.getElementById("quizSubheading");
+
+    if (quizMode === "rapid") {
+      heading.textContent = "⚡ 5-Minute Rapid Fire (10 Random MCQs)";
+      subheading.innerHTML = "30 seconds per question across all days · <strong>+5</strong> correct · <strong>-1</strong> wrong";
+      renderRapidFire();
+      return;
+    }
+
+    if (quizMode === "mistakes") {
+      heading.textContent = "🎯 Mistakes-Only Re-test";
+      subheading.innerHTML = "Answer your previously missed questions correctly to clear them from your mistake bank.";
+      renderMistakesMode();
+      return;
+    }
+
+    if (quizMode === "cbt") {
+      heading.textContent = `🖥️ NTA CUET-UG CBT Simulator (${mod.questions.length} Qs)`;
+      subheading.innerHTML = "1 question at a time · Mark for Review · Real NTA status palette";
+      renderCBTMode();
+      return;
+    }
+
+    heading.textContent = `UG Practice Test (${mod.questions.length} Questions)`;
+    subheading.innerHTML = `Scoring: <strong>+5</strong> correct · <strong>-1</strong> wrong · <strong>0</strong> skipped (Max ${mod.questions.length * 5})`;
+
+    renderStandardQuiz(mod, qState);
+  }
+
+  function renderStandardQuiz(mod, qState) {
     const summaryEl = document.getElementById("quizSummary");
-    if (quizMode === "exam" && qState.submitted) {
-      const skipped = mod.questions.length - qState.correct - qState.wrong;
+    const attemptedCount = Object.keys(qState.answers).length;
+
+    if ((quizMode === "exam" && qState.submitted) || (quizMode === "practice" && attemptedCount > 0)) {
+      let correct = 0;
+      let wrong = 0;
+      mod.questions.forEach((q) => {
+        const a = qState.answers[q.id];
+        if (a !== undefined) {
+          if (a === q.answer) correct++;
+          else wrong++;
+        }
+      });
+      const skipped = mod.questions.length - correct - wrong;
+      const score = correct * 5 - wrong * 1;
+      const maxScore = mod.questions.length * 5;
       summaryEl.classList.remove("hidden");
       summaryEl.innerHTML = `
-        <h3 style="margin-top:0;">📊 NTA Score Card: ${qState.score} / ${mod.questions.length * 5}</h3>
-        <p style="margin:6px 0;">
-          ✅ Correct: <strong>${qState.correct}</strong> (+${qState.correct * 5}) ·
-          ❌ Wrong: <strong>${qState.wrong}</strong> (-${qState.wrong}) ·
-          ⏭️ Skipped: <strong>${skipped}</strong> (0)
-        </p>
-        <p class="muted">Scroll down to review every explanation.</p>
+        <div class="summary-top">
+          <div>
+            <h3 style="margin:0;">📊 ${quizMode === "exam" ? "NTA Score Card" : "Live Practice Scorecard"}: ${score} / ${maxScore}</h3>
+            <p style="margin:6px 0 0;">
+              ✅ Correct: <strong>${correct}</strong> (+${correct * 5}) ·
+              ❌ Wrong: <strong>${wrong}</strong> (-${wrong}) ·
+              ⏭️ Skipped: <strong>${skipped}</strong> (0)
+            </p>
+          </div>
+          <button class="primary-btn" id="shareScoreBtn">📤 Share Result</button>
+        </div>
+        ${renderCategoryBreakdownHTML(mod.questions, qState.answers)}
       `;
+      document.getElementById("shareScoreBtn").addEventListener("click", () => {
+        shareScorecard({
+          modeLabel: quizMode === "exam" ? "Timed Exam" : "Practice Mode",
+          dateLabel: mod.displayDate,
+          score,
+          maxScore,
+          correct,
+          wrong,
+          skipped
+        });
+      });
     } else {
       summaryEl.classList.add("hidden");
     }
@@ -434,7 +1027,11 @@
       card.querySelectorAll("[data-opt]").forEach((btn) => {
         btn.addEventListener("click", () => {
           if (quizMode === "exam" && qState.submitted) return;
-          qState.answers[q.id] = Number(btn.dataset.opt);
+          const chosen = Number(btn.dataset.opt);
+          qState.answers[q.id] = chosen;
+          if (quizMode === "practice") {
+            recordQuestionOutcome(q, chosen, mod.displayDate);
+          }
           markDayActive(mod.date);
           saveState();
           renderQuiz();
@@ -446,19 +1043,591 @@
     });
   }
 
-  // Saved & Score History
+  // NTA CBT Simulator (1-question-at-a-time)
+  function renderCBTMode() {
+    const mod = currentModule();
+    const qState = getDayQuizState();
+    const total = mod.questions.length;
+    if (cbtIndex >= total) cbtIndex = 0;
+
+    const currentQ = mod.questions[cbtIndex];
+    cbtVisited[currentQ.id] = true;
+
+    const summaryEl = document.getElementById("quizSummary");
+    if (qState.submitted) {
+      const skipped = total - qState.correct - qState.wrong;
+      const maxScore = total * 5;
+      summaryEl.classList.remove("hidden");
+      summaryEl.innerHTML = `
+        <div class="summary-top">
+          <div>
+            <h3 style="margin:0;">🖥️ NTA CBT Final Score: ${qState.score} / ${maxScore}</h3>
+            <p style="margin:6px 0 0;">
+              ✅ Correct: <strong>${qState.correct}</strong> (+${qState.correct * 5}) ·
+              ❌ Wrong: <strong>${qState.wrong}</strong> (-${qState.wrong}) ·
+              ⏭️ Skipped: <strong>${skipped}</strong> (0)
+            </p>
+          </div>
+          <button class="primary-btn" id="shareCbtBtn">📤 Share Result</button>
+        </div>
+        ${renderCategoryBreakdownHTML(mod.questions, qState.answers)}
+      `;
+      document.getElementById("shareCbtBtn").addEventListener("click", () => {
+        shareScorecard({
+          modeLabel: "NTA CBT Simulator",
+          dateLabel: mod.displayDate,
+          score: qState.score,
+          maxScore,
+          correct: qState.correct,
+          wrong: qState.wrong,
+          skipped
+        });
+      });
+    } else {
+      summaryEl.classList.add("hidden");
+    }
+
+    // NTA Palette
+    const palette = document.getElementById("questionPalette");
+    palette.innerHTML = "";
+    mod.questions.forEach((q, idx) => {
+      const dot = document.createElement("button");
+      dot.className = "palette-dot cbt-dot";
+      dot.textContent = idx + 1;
+      if (idx === cbtIndex) dot.classList.add("current");
+
+      const ans = qState.answers[q.id];
+      const isRev = !!cbtReview[q.id];
+      const isVis = !!cbtVisited[q.id];
+
+      if (qState.submitted) {
+        if (ans !== undefined) dot.classList.add(ans === q.answer ? "correct" : "wrong");
+        else dot.classList.add("cbt-not-answered");
+      } else if (ans !== undefined && isRev) {
+        dot.classList.add("cbt-answered-review");
+      } else if (isRev) {
+        dot.classList.add("cbt-review");
+      } else if (ans !== undefined) {
+        dot.classList.add("cbt-answered");
+      } else if (isVis) {
+        dot.classList.add("cbt-not-answered");
+      } else {
+        dot.classList.add("cbt-not-visited");
+      }
+
+      dot.addEventListener("click", () => {
+        cbtIndex = idx;
+        renderCBTMode();
+      });
+      palette.appendChild(dot);
+    });
+
+    // Single Question Card
+    const container = document.getElementById("quizContainer");
+    container.innerHTML = "";
+    const userAns = qState.answers[currentQ.id];
+    const reveal = qState.submitted;
+
+    const card = document.createElement("article");
+    card.className = "card cbt-card";
+    card.innerHTML = `
+      <div class="card-top">
+        <span class="badge">Question ${cbtIndex + 1} of ${total} · ${currentQ.topic}</span>
+        <span class="badge format">${currentQ.format}</span>
+      </div>
+      <div class="q-stem">${currentQ.question}</div>
+      <div class="options-list">
+        ${currentQ.options
+          .map((opt, oIdx) => {
+            let cls = "option-btn";
+            if (reveal) {
+              if (oIdx === currentQ.answer) cls += " correct";
+              else if (oIdx === userAns) cls += " wrong";
+            } else if (oIdx === userAns) {
+              cls += " selected";
+            }
+            return `<button class="${cls}" data-opt="${oIdx}">${String.fromCharCode(65 + oIdx)}. ${opt}</button>`;
+          })
+          .join("")}
+      </div>
+      ${
+        reveal
+          ? `<div class="explanation-box">
+              <strong>${userAns === currentQ.answer ? "✅ Correct (+5)" : userAns === undefined ? "⏭️ Unattempted (0)" : "❌ Incorrect (-1)"}</strong><br/>
+              ${currentQ.explanation}
+            </div>`
+          : ""
+      }
+      <div class="cbt-nav-bar">
+        <button class="secondary-btn" id="cbtPrevBtn" ${cbtIndex === 0 ? "disabled" : ""}>← Previous</button>
+        ${
+          !reveal
+            ? `<button class="secondary-btn" id="cbtClearBtn">Clear Response</button>
+               <button class="secondary-btn review-btn" id="cbtMarkBtn">${cbtReview[currentQ.id] ? "Unmark Review" : "🟣 Mark for Review & Next"}</button>`
+            : ""
+        }
+        <button class="primary-btn" id="cbtNextBtn">${cbtIndex === total - 1 ? (reveal ? "Back to Q1" : "Save & Review Q1") : "Save & Next →"}</button>
+      </div>
+    `;
+
+    card.querySelectorAll("[data-opt]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        if (qState.submitted) return;
+        qState.answers[currentQ.id] = Number(btn.dataset.opt);
+        saveState();
+        renderCBTMode();
+      });
+    });
+
+    card.querySelector("#cbtPrevBtn").addEventListener("click", () => {
+      if (cbtIndex > 0) {
+        cbtIndex--;
+        renderCBTMode();
+      }
+    });
+
+    const clearBtn = card.querySelector("#cbtClearBtn");
+    if (clearBtn) {
+      clearBtn.addEventListener("click", () => {
+        delete qState.answers[currentQ.id];
+        saveState();
+        renderCBTMode();
+      });
+    }
+
+    const markBtn = card.querySelector("#cbtMarkBtn");
+    if (markBtn) {
+      markBtn.addEventListener("click", () => {
+        cbtReview[currentQ.id] = !cbtReview[currentQ.id];
+        if (cbtIndex < total - 1) cbtIndex++;
+        renderCBTMode();
+      });
+    }
+
+    card.querySelector("#cbtNextBtn").addEventListener("click", () => {
+      cbtIndex = cbtIndex < total - 1 ? cbtIndex + 1 : 0;
+      renderCBTMode();
+    });
+
+    container.appendChild(card);
+  }
+
+  // Rapid Fire Renderer
+  function renderRapidFire() {
+    if (!rapidSession) {
+      startRapidFire();
+      return;
+    }
+
+    const palette = document.getElementById("questionPalette");
+    const summaryEl = document.getElementById("quizSummary");
+    const container = document.getElementById("quizContainer");
+
+    palette.innerHTML = "";
+    rapidSession.questions.forEach((q, idx) => {
+      const dot = document.createElement("button");
+      dot.className = "palette-dot";
+      dot.textContent = idx + 1;
+      if (idx === rapidSession.index && !rapidSession.submitted) dot.classList.add("current");
+      const ans = rapidSession.answers[q.id];
+      if (rapidSession.submitted) {
+        if (ans !== undefined) dot.classList.add(ans === q.answer ? "correct" : "wrong");
+      } else if (ans !== undefined) {
+        dot.classList.add("answered");
+      }
+      palette.appendChild(dot);
+    });
+
+    if (rapidSession.submitted) {
+      let correct = 0;
+      let wrong = 0;
+      rapidSession.questions.forEach((q) => {
+        const a = rapidSession.answers[q.id];
+        if (a !== undefined) {
+          if (a === q.answer) correct++;
+          else wrong++;
+        }
+      });
+      const skipped = rapidSession.questions.length - correct - wrong;
+      const score = correct * 5 - wrong * 1;
+      const maxScore = rapidSession.questions.length * 5;
+
+      summaryEl.classList.remove("hidden");
+      summaryEl.innerHTML = `
+        <div class="summary-top">
+          <div>
+            <h3 style="margin:0;">⚡ Rapid Fire Score: ${score} / ${maxScore}</h3>
+            <p style="margin:6px 0 0;">
+              ✅ Correct: <strong>${correct}</strong> · ❌ Wrong: <strong>${wrong}</strong> · ⏭️ Timed Out/Skipped: <strong>${skipped}</strong>
+            </p>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="primary-btn" id="shareRapidBtn">📤 Share Result</button>
+            <button class="secondary-btn" id="playRapidAgainBtn">🔄 Play Again</button>
+          </div>
+        </div>
+        ${renderCategoryBreakdownHTML(rapidSession.questions, rapidSession.answers)}
+      `;
+      document.getElementById("shareRapidBtn").addEventListener("click", () => {
+        shareScorecard({
+          modeLabel: "5-Min Rapid Fire",
+          dateLabel: getTodayISO(),
+          score,
+          maxScore,
+          correct,
+          wrong,
+          skipped
+        });
+      });
+      document.getElementById("playRapidAgainBtn").addEventListener("click", startRapidFire);
+
+      container.innerHTML = "";
+      rapidSession.questions.forEach((q, idx) => {
+        const userAns = rapidSession.answers[q.id];
+        const card = document.createElement("article");
+        card.className = "card";
+        card.innerHTML = `
+          <div class="card-top">
+            <span class="badge">Q${idx + 1} · ${q.topic} (${q._date})</span>
+            <span class="badge format">${q.format}</span>
+          </div>
+          <div class="q-stem">${q.question}</div>
+          <div class="options-list">
+            ${q.options
+              .map((opt, oIdx) => {
+                let cls = "option-btn";
+                if (oIdx === q.answer) cls += " correct";
+                else if (oIdx === userAns) cls += " wrong";
+                return `<button class="${cls}" disabled>${String.fromCharCode(65 + oIdx)}. ${opt}</button>`;
+              })
+              .join("")}
+          </div>
+          <div class="explanation-box">
+            <strong>${userAns === q.answer ? "✅ Correct (+5)" : userAns === undefined ? "⏱️ Timed Out (0)" : "❌ Incorrect (-1)"}</strong><br/>
+            ${q.explanation}
+          </div>
+        `;
+        container.appendChild(card);
+      });
+      return;
+    }
+
+    summaryEl.classList.add("hidden");
+    const q = rapidSession.questions[rapidSession.index];
+    container.innerHTML = "";
+    const card = document.createElement("article");
+    card.className = "card rapid-card";
+    card.innerHTML = `
+      <div class="rapid-timer-head">
+        <span class="badge">⚡ Question ${rapidSession.index + 1} / ${rapidSession.questions.length} · ${q._date}</span>
+        <span class="rapid-clock">⏱️ <strong id="rapidCountdown">${rapidSession.qSeconds}s</strong></span>
+      </div>
+      <div class="rapid-bar"><div id="rapidProgressFill" class="rapid-fill" style="width:${(rapidSession.qSeconds / 30) * 100}%"></div></div>
+      <div class="card-top" style="margin-top:10px;">
+        <span class="badge">${q.topic}</span>
+        <span class="badge format">${q.format}</span>
+      </div>
+      <div class="q-stem">${q.question}</div>
+      <div class="options-list">
+        ${q.options
+          .map((opt, oIdx) => `<button class="option-btn" data-opt="${oIdx}">${String.fromCharCode(65 + oIdx)}. ${opt}</button>`)
+          .join("")}
+      </div>
+      <div class="cbt-nav-bar">
+        <button class="secondary-btn" id="skipRapidBtn">Skip Question →</button>
+        <button class="secondary-btn" id="endRapidBtn">Finish Early</button>
+      </div>
+    `;
+
+    card.querySelectorAll("[data-opt]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        rapidSession.answers[q.id] = Number(btn.dataset.opt);
+        advanceRapidFire();
+      });
+    });
+    card.querySelector("#skipRapidBtn").addEventListener("click", advanceRapidFire);
+    card.querySelector("#endRapidBtn").addEventListener("click", finishRapidFire);
+    container.appendChild(card);
+  }
+
+  // Mistakes-Only Re-test Renderer
+  function renderMistakesMode() {
+    if (!mistakesSession) {
+      startMistakesMode();
+      return;
+    }
+    const palette = document.getElementById("questionPalette");
+    const summaryEl = document.getElementById("quizSummary");
+    const container = document.getElementById("quizContainer");
+
+    palette.innerHTML = "";
+    container.innerHTML = "";
+
+    if (!mistakesSession.questions.length) {
+      summaryEl.classList.add("hidden");
+      container.innerHTML = `
+        <div class="card" style="text-align:center;padding:28px;">
+          <h3>🎉 Zero Mistakes Pending!</h3>
+          <p class="muted">Any questions you answer wrong in Practice, Timed Exam, CBT, or Rapid Fire will automatically appear here for targeted revision.</p>
+        </div>
+      `;
+      return;
+    }
+
+    const attempted = Object.keys(mistakesSession.answers).length;
+    if (attempted > 0) {
+      let correct = 0;
+      let wrong = 0;
+      mistakesSession.questions.forEach((q) => {
+        const a = mistakesSession.answers[q.id];
+        if (a !== undefined) {
+          if (a === q.answer) correct++;
+          else wrong++;
+        }
+      });
+      summaryEl.classList.remove("hidden");
+      summaryEl.innerHTML = `
+        <div class="summary-top">
+          <div>
+            <h3 style="margin:0;">🎯 Mistakes Re-test Progress</h3>
+            <p style="margin:6px 0 0;">
+              ✅ Cleared &amp; Mastered: <strong>${correct}</strong> · ❌ Still Needs Work: <strong>${wrong}</strong> · Remaining: <strong>${mistakesSession.questions.length - attempted}</strong>
+            </p>
+          </div>
+          <button class="secondary-btn" id="refreshMistakesBtn">🔄 Reload Remaining</button>
+        </div>
+        ${renderCategoryBreakdownHTML(mistakesSession.questions, mistakesSession.answers)}
+      `;
+      document.getElementById("refreshMistakesBtn").addEventListener("click", startMistakesMode);
+    } else {
+      summaryEl.classList.add("hidden");
+    }
+
+    mistakesSession.questions.forEach((q, idx) => {
+      const userAns = mistakesSession.answers[q.id];
+      const reveal = userAns !== undefined;
+
+      const dot = document.createElement("button");
+      dot.className = "palette-dot";
+      dot.textContent = idx + 1;
+      if (reveal) dot.classList.add(userAns === q.answer ? "correct" : "wrong");
+      dot.addEventListener("click", () => {
+        document.getElementById(`m-card-${idx}`)?.scrollIntoView({ behavior: "smooth", block: "center" });
+      });
+      palette.appendChild(dot);
+
+      const card = document.createElement("article");
+      card.className = "card";
+      card.id = `m-card-${idx}`;
+      card.innerHTML = `
+        <div class="card-top">
+          <span class="badge">Mistake #${idx + 1} · ${q.topic} (${q.date})</span>
+          <span class="badge format">${q.format}</span>
+        </div>
+        <div class="q-stem">${q.question}</div>
+        <div class="options-list">
+          ${q.options
+            .map((opt, oIdx) => {
+              let cls = "option-btn";
+              if (reveal) {
+                if (oIdx === q.answer) cls += " correct";
+                else if (oIdx === userAns) cls += " wrong";
+              }
+              return `<button class="${cls}" data-opt="${oIdx}">${String.fromCharCode(65 + oIdx)}. ${opt}</button>`;
+            })
+            .join("")}
+        </div>
+        ${
+          reveal
+            ? `<div class="explanation-box">
+                <strong>${userAns === q.answer ? "✅ Mastered! Removed from Mistake Bank." : "❌ Still Incorrect — will stay in your Mistake Bank."}</strong><br/>
+                ${q.explanation}
+              </div>`
+            : ""
+        }
+      `;
+
+      card.querySelectorAll("[data-opt]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const chosen = Number(btn.dataset.opt);
+          mistakesSession.answers[q.id] = chosen;
+          if (chosen === q.answer) {
+            delete state.wrongQuestions[q.id];
+            awardXP(`mistake:${q.id}:${Date.now()}`, 10, "Mistake Mastered");
+          }
+          saveState();
+          renderMistakesMode();
+          updateStats();
+        });
+      });
+
+      container.appendChild(card);
+    });
+  }
+
+  // Revision Tab: Gamification, 30-Day Heatmap, SRS Queue, Score History & Bookmarks
+  function renderGamificationCard() {
+    const el = document.getElementById("gamificationCard");
+    if (!el) return;
+    const { current, next } = getRankInfo(state.xp);
+    const pct = next
+      ? Math.min(100, Math.round(((state.xp - current.minXP) / (next.minXP - current.minXP)) * 100))
+      : 100;
+
+    el.innerHTML = `
+      <div class="summary-top">
+        <div>
+          <h3 style="margin:0;">${current.icon} Rank: ${current.name} · ${state.xp} XP</h3>
+          <p class="muted" style="margin:4px 0 0;">
+            ${next ? `${next.minXP - state.xp} XP needed to unlock ${next.icon} ${next.name}` : "Maximum rank unlocked! You are a CUET Topper 👑"}
+          </p>
+        </div>
+        <div class="xp-legend">📰 +10 XP · ⚡ +5 XP · 📝 +50 XP</div>
+      </div>
+      <div class="xp-progress-track">
+        <div class="xp-progress-fill" style="width:${pct}%"></div>
+      </div>
+      <div class="badge-shelf">
+        ${RANKS.map((r) => {
+          const unlocked = state.xp >= r.minXP;
+          return `<span class="rank-badge ${unlocked ? "unlocked" : "locked"}">${r.icon} ${r.name} (${r.minXP}+)</span>`;
+        }).join("")}
+      </div>
+    `;
+  }
+
+  function renderHeatmapCard() {
+    const el = document.getElementById("heatmapCard");
+    if (!el) return;
+    const days = [];
+    const now = new Date();
+    for (let i = 29; i >= 0; i--) {
+      const d = new Date(now);
+      d.setDate(now.getDate() - i);
+      const iso = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+      const label = d.toLocaleDateString("en-IN", { day: "numeric", month: "short" });
+      const count = state.activityLog[iso] || (state.activeDays.includes(iso) ? 1 : 0);
+      const level = count >= 8 ? 4 : count >= 4 ? 3 : count >= 2 ? 2 : count >= 1 ? 1 : 0;
+      days.push({ iso, label, count, level });
+    }
+    const activeLast30 = days.filter((d) => d.count > 0).length;
+
+    el.innerHTML = `
+      <div class="summary-top">
+        <div>
+          <h3 style="margin:0;">🔥 30-Day Consistency Heatmap</h3>
+          <p class="muted" style="margin:4px 0 0;">Active on <strong>${activeLast30} / 30</strong> days · Total Streak Days: <strong>${state.activeDays.length || 1}</strong></p>
+        </div>
+        <div class="hm-legend">
+          <span>Less</span>
+          <i class="hm-cell lv-0"></i>
+          <i class="hm-cell lv-1"></i>
+          <i class="hm-cell lv-2"></i>
+          <i class="hm-cell lv-3"></i>
+          <i class="hm-cell lv-4"></i>
+          <span>More</span>
+        </div>
+      </div>
+      <div class="heatmap-grid">
+        ${days
+          .map(
+            (d) =>
+              `<div class="hm-cell lv-${d.level}" title="${d.label} (${d.iso}): ${d.count} study action${d.count === 1 ? "" : "s"}"></div>`
+          )
+          .join("")}
+      </div>
+    `;
+  }
+
+  function renderSRSSection() {
+    const el = document.getElementById("srsSection");
+    if (!el) return;
+    const due = Object.values(state.srsCards)
+      .filter((c) => c.rating === "hard" || c.rating === "good")
+      .sort((a, b) => (a.rating === "hard" ? -1 : 1));
+    const masteredCount = Object.values(state.srsCards).filter((c) => c.rating === "easy").length;
+
+    if (!due.length) {
+      el.innerHTML = `
+        <h3 style="margin-top:0;">🔁 Spaced Repetition Queue (0 Due · ${masteredCount} Mastered)</h3>
+        <p class="muted">Flip any Static GK flashcard and tap <strong>Hard</strong> or <strong>Good</strong> to schedule it here until you master it.</p>
+      `;
+      return;
+    }
+
+    el.innerHTML = `
+      <h3 style="margin-top:0;">🔁 Spaced Repetition Queue (${due.length} Due · ${masteredCount} Mastered)</h3>
+      <p class="muted" style="margin-bottom:12px;">Tap a card to reveal the answer, then rate it <strong>Easy</strong> once you've mastered it.</p>
+      <div class="flashcard-grid" id="srsGrid">
+        ${due
+          .map(
+            (c) => `
+          <div class="flashcard srs-border-${c.rating}" data-srs-id="${c.id}">
+            <div class="flashcard-head">
+              <div class="flashcard-label">${c.tag} · Tap to reveal</div>
+              <span class="srs-pill srs-${c.rating}">${c.rating === "hard" ? "🔴 Hard" : "🟡 Good"}</span>
+            </div>
+            <div class="fc-body">${c.q}</div>
+            <div class="srs-actions hidden">
+              <div class="srs-btn-row">
+                <button class="srs-btn hard" data-srs-rate="hard">Still Hard</button>
+                <button class="srs-btn good" data-srs-rate="good">Good</button>
+                <button class="srs-btn easy" data-srs-rate="easy">Easy (Mastered)</button>
+              </div>
+            </div>
+          </div>
+        `
+          )
+          .join("")}
+      </div>
+    `;
+
+    el.querySelectorAll("[data-srs-id]").forEach((cardEl) => {
+      const id = cardEl.dataset.srsId;
+      const item = state.srsCards[id];
+      let flipped = false;
+      cardEl.addEventListener("click", () => {
+        flipped = !flipped;
+        cardEl.classList.toggle("is-flipped", flipped);
+        cardEl.querySelector(".fc-body").textContent = flipped ? item.a : item.q;
+        cardEl.querySelector(".srs-actions").classList.toggle("hidden", !flipped);
+      });
+      cardEl.querySelectorAll("[data-srs-rate]").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const newRating = btn.dataset.srsRate;
+          state.srsCards[id].rating = newRating;
+          state.srsCards[id].updatedAt = Date.now();
+          logActivity(1);
+          saveState();
+          if (newRating === "easy") {
+            awardXP(`srs-master:${id}`, 5, "Flashcard Mastered");
+          }
+          renderSRSSection();
+          renderStaticGK();
+          updateStats();
+        });
+      });
+    });
+  }
+
   function renderSaved() {
+    renderGamificationCard();
+    renderHeatmapCard();
+    renderSRSSection();
+
     const historyEl = document.getElementById("scoreHistory");
     const entries = Object.entries(state.quizResults).filter(([, r]) => r.submitted);
     historyEl.innerHTML = entries.length
       ? `<h3 style="margin-top:0;">📈 Timed Test History</h3>` +
         entries
-          .map(
-            ([date, r]) =>
-              `<p style="margin:4px 0;"><strong>${date}</strong>: ${r.score}/100 (✅ ${r.correct}, ❌ ${r.wrong})</p>`
-          )
+          .map(([date, r]) => {
+            const m = modules.find((x) => x.date === date);
+            const max = (m ? m.questions.length : 50) * 5;
+            return `<p style="margin:6px 0;"><strong>${date}</strong>: ${r.score}/${max} (✅ ${r.correct}, ❌ ${r.wrong})</p>`;
+          })
           .join("")
-      : `<h3 style="margin-top:0;">📈 Timed Test History</h3><p class="muted">Complete a Timed Exam Mode test to track your NTA scores here.</p>`;
+      : `<h3 style="margin-top:0;">📈 Timed Test History</h3><p class="muted">Complete a Timed Exam or NTA CBT test to track your scores here.</p>`;
 
     const savedList = document.getElementById("savedList");
     const items = Object.values(state.savedItems);
@@ -503,17 +1672,45 @@
     applyTheme();
   });
 
+  document.getElementById("listenAllBtn").addEventListener("click", () => {
+    if (isListeningAll) {
+      stopAudio();
+    } else {
+      startListenAll(getFilteredCA());
+    }
+  });
+
   document.getElementById("practiceModeBtn").addEventListener("click", () => {
     quizMode = "practice";
     stopTimer();
+    stopRapidTimer();
     renderQuiz();
   });
 
   document.getElementById("examModeBtn").addEventListener("click", () => {
     quizMode = "exam";
+    stopRapidTimer();
     const qState = getDayQuizState();
     if (!qState.submitted) startTimer();
     renderQuiz();
+  });
+
+  document.getElementById("cbtModeBtn").addEventListener("click", () => {
+    quizMode = "cbt";
+    stopRapidTimer();
+    const qState = getDayQuizState();
+    if (!qState.submitted && !timerId) startTimer();
+    renderQuiz();
+  });
+
+  document.getElementById("rapidFireBtn").addEventListener("click", () => {
+    quizMode = "rapid";
+    startRapidFire();
+  });
+
+  document.getElementById("mistakesModeBtn").addEventListener("click", () => {
+    quizMode = "mistakes";
+    startMistakesMode();
   });
 
   document.getElementById("submitExamBtn").addEventListener("click", submitExam);
@@ -527,8 +1724,11 @@
       correct: 0,
       wrong: 0
     };
+    cbtIndex = 0;
+    cbtVisited = {};
+    cbtReview = {};
     saveState();
-    if (quizMode === "exam") startTimer();
+    if (quizMode === "exam" || quizMode === "cbt") startTimer();
     renderQuiz();
     updateStats();
   });
@@ -554,6 +1754,6 @@
   renderTodayDate();
   initDaySelect();
   initTabs();
-  if (modules.length) markDayActive(currentModule().date);
+  if (modules.length) markDayActive(getTodayISO());
   renderAll();
 })();

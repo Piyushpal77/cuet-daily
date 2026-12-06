@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>UG Daily Prep - Current Events &amp; GK</title>
-  <link rel="stylesheet" href="styles.css?v=3" />
+  <link rel="stylesheet" href="styles.css?v=4" />
 </head>
 <body>
   <div class="app-shell">
@@ -27,6 +27,7 @@
       <!-- Progress Strip -->
       <div class="progress-strip">
         <div class="stat-pill">📅 Today: <strong id="todayDateDisplay">—</strong></div>
+        <div class="stat-pill xp-pill">⭐ <strong id="xpDisplay">0 XP</strong> · <span id="rankDisplay">🌱 Aspirant</span></div>
         <div class="stat-pill">🔥 Streak: <strong id="streakCount">0</strong>d</div>
         <div class="stat-pill">📰 Read: <strong id="readCount">0/0</strong></div>
         <div class="stat-pill">📝 Best Quiz: <strong id="bestScore">—</strong></div>
@@ -51,8 +52,11 @@
             <h2 id="caTitle">Today's Current Affairs</h2>
             <p class="muted" id="caSubtitle">Curated for CUET-UG General Aptitude Test</p>
           </div>
-          <div class="filter-row" id="caFilters"></div>
+          <div class="ca-header-actions">
+            <button id="listenAllBtn" class="secondary-btn audio-btn" title="Listen to all filtered news">🎧 Listen All</button>
+          </div>
         </div>
+        <div class="filter-row" id="caFilters" style="margin-bottom: 14px;"></div>
         <div id="caList" class="card-grid"></div>
       </section>
 
@@ -67,25 +71,36 @@
         <div id="gkContainer" class="stack"></div>
       </section>
 
-      <!-- Tab 3: 20 MCQs -->
+      <!-- Tab 3: 50 MCQs & Smart Practice Modes -->
       <section id="tab-quiz" class="tab-panel">
         <div class="quiz-header-card">
           <div>
-            <h2>UG Practice Test (50 Questions)</h2>
-            <p class="muted">Scoring: <strong>+5</strong> correct · <strong>-1</strong> wrong · <strong>0</strong> skipped (Max 250)</p>
+            <h2 id="quizHeading">UG Practice Test (50 Questions)</h2>
+            <p class="muted" id="quizSubheading">Scoring: <strong>+5</strong> correct · <strong>-1</strong> wrong · <strong>0</strong> skipped (Max 250)</p>
           </div>
           <div class="quiz-mode-controls">
-            <button id="practiceModeBtn" class="mode-btn active">Practice Mode (Instant Answers)</button>
-            <button id="examModeBtn" class="mode-btn">⏱️ Timed Exam Mode (50 min)</button>
+            <button id="practiceModeBtn" class="mode-btn active">Practice Mode</button>
+            <button id="examModeBtn" class="mode-btn">⏱️ Timed Exam</button>
+            <button id="cbtModeBtn" class="mode-btn">🖥️ NTA CBT</button>
+            <button id="rapidFireBtn" class="mode-btn">⚡ 5-Min Rapid Fire</button>
+            <button id="mistakesModeBtn" class="mode-btn">🎯 Mistakes (<span id="mistakesCountBadge">0</span>)</button>
           </div>
         </div>
 
         <div id="examBar" class="exam-bar hidden">
-          <div class="timer-box">⏱️ Time Left: <strong id="timerDisplay">20:00</strong></div>
+          <div class="timer-box">⏱️ Time Left: <strong id="timerDisplay">50:00</strong></div>
           <div class="exam-actions">
             <button id="submitExamBtn" class="primary-btn">Submit Test</button>
             <button id="resetQuizBtn" class="secondary-btn">Reset</button>
           </div>
+        </div>
+
+        <div id="cbtLegend" class="cbt-legend hidden">
+          <span class="legend-item"><i class="lg-box not-visited"></i> Not Visited</span>
+          <span class="legend-item"><i class="lg-box not-answered"></i> Not Answered</span>
+          <span class="legend-item"><i class="lg-box answered"></i> Answered</span>
+          <span class="legend-item"><i class="lg-box review"></i> Marked for Review</span>
+          <span class="legend-item"><i class="lg-box answered-review"></i> Answered &amp; Review</span>
         </div>
 
         <div id="quizSummary" class="summary-card hidden"></div>
@@ -97,18 +112,23 @@
       <section id="tab-saved" class="tab-panel">
         <div class="section-header">
           <div>
-            <h2>Saved Bookmarks &amp; Score History</h2>
-            <p class="muted">Review important facts and track daily test scores</p>
+            <h2>Progress, Revision &amp; Spaced Repetition</h2>
+            <p class="muted">Track XP, 30-day consistency, SRS flashcards, and score history</p>
           </div>
           <button id="clearSavedBtn" class="secondary-btn">Clear Bookmarks</button>
         </div>
+        <div id="gamificationCard" class="card" style="margin-bottom: 16px;"></div>
+        <div id="heatmapCard" class="card" style="margin-bottom: 16px;"></div>
+        <div id="srsSection" class="card" style="margin-bottom: 16px;"></div>
         <div id="scoreHistory" class="card" style="margin-bottom: 16px;"></div>
         <div id="savedList" class="stack"></div>
       </section>
     </main>
   </div>
 
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
   <script src="data/modules.js?v=20261205"></script>
-  <script src="app.js?v=3"></script>
+  <script src="app.js?v=4"></script>
 </body>
 </html>
