@@ -1,6 +1,165 @@
 (() => {
-  const modules = window.CUET_MODULES || [];
+  const rawModules = window.CUET_MODULES || [];
   const STORAGE_KEY = "cuet_daily_prep_v1";
+
+  const IMPORTANT_DAYS = {
+    "12-06": {
+      title: "Mahaparinirvan Diwas — Tribute to Bharat Ratna Dr. B.R. Ambedkar (6 December)",
+      summary:
+        "India observes Mahaparinirvan Diwas on 6 December to commemorate the death anniversary of Dr. Bhimrao Ramji Ambedkar, the chief architect of the Indian Constitution.",
+      keyPoints: [
+        "Dr. B.R. Ambedkar (14 April 1891 – 6 December 1956) served as Chairman of the Drafting Committee of the Constituent Assembly and independent India's first Law Minister.",
+        "His memorial, Chaitya Bhoomi, is located at Dadar in Mumbai; he was posthumously awarded the Bharat Ratna in 1990.",
+        "He famously called Article 32 (Right to Constitutional Remedies) the 'Heart and Soul of the Constitution'."
+      ],
+      examTip:
+        "Remember all 3 key Ambedkar dates: 14 April (Jayanti), 26 November (Constitution Day), and 6 December (Mahaparinirvan Diwas)."
+    },
+    "12-07": {
+      title: "Armed Forces Flag Day & International Civil Aviation Day (7 December)",
+      summary:
+        "India observes Armed Forces Flag Day on 7 December to honor soldiers, sailors, and airmen and raise welfare funds for veterans and martyrs' families, alongside International Civil Aviation Day (ICAO).",
+      keyPoints: [
+        "Armed Forces Flag Day has been observed annually in India since 1949 through the Kendriya Sainik Board under the Ministry of Defence.",
+        "International Civil Aviation Day (7 Dec) marks the 1944 signing of the Chicago Convention that established ICAO (HQ: Montreal, Canada).",
+        "India is one of the world's fastest-growing domestic aviation markets under the UDAN (Ude Desh ka Aam Naagrik) regional connectivity scheme."
+      ],
+      examTip:
+        "ICAO (International Civil Aviation Organization) is headquartered in Montreal, Canada."
+    },
+    "12-09": {
+      title: "International Anti-Corruption Day (9 December)",
+      summary:
+        "Observed globally by the United Nations to raise awareness against corruption and promote transparency under the UN Convention against Corruption (UNCAC).",
+      keyPoints: [
+        "The UN General Assembly adopted UNCAC in October 2003 and designated 9 December as International Anti-Corruption Day.",
+        "In India, key anti-corruption institutions include the Central Vigilance Commission (CVC, est. 1964 on Santhanam Committee recommendation) and Lokpal (est. under Lokpal and Lokayuktas Act, 2013).",
+        "Transparency International publishes the annual Corruption Perceptions Index (CPI)."
+      ],
+      examTip:
+        "CVC was set up on the Santhanam Committee's recommendation (1964) and gained statutory status in 2003."
+    },
+    "12-10": {
+      title: "Human Rights Day & Nasha Mukti Sankalp Diwas (10 December)",
+      summary:
+        "10 December commemorates the 1948 adoption of the Universal Declaration of Human Rights (UDHR) by the UNGA, and is also observed as India's monthly Nasha Mukti Sankalp Diwas.",
+      keyPoints: [
+        "The Universal Declaration of Human Rights (UDHR) was adopted on 10 December 1948 in Paris with 30 Articles.",
+        "India's National Human Rights Commission (NHRC) is a statutory body established in 1993 under the Protection of Human Rights Act.",
+        "The Nobel Peace Prize is traditionally awarded in Oslo, Norway on 10 December (Alfred Nobel's death anniversary)."
+      ],
+      examTip:
+        "Remember: Nobel Prizes are awarded on 10 December every year (Peace Prize in Oslo; all others in Stockholm)."
+    },
+    "12-11": {
+      title: "UNICEF Day & International Mountain Day (11 December)",
+      summary:
+        "11 December marks the founding of UNICEF (1946) for child welfare worldwide and UN International Mountain Day highlighting fragile mountain ecosystems.",
+      keyPoints: [
+        "UNICEF (United Nations Children's Fund) was created on 11 December 1946 and is headquartered in New York.",
+        "Mountains cover ~27% of Earth's land surface and supply freshwater to over half of humanity.",
+        "India's Himalayan states are supported under the National Mission for Sustaining the Himalayan Ecosystem (NMSHE)."
+      ],
+      examTip:
+        "UNICEF HQ = New York; UNESCO HQ = Paris; UNEP HQ = Nairobi."
+    },
+    "12-14": {
+      title: "National Energy Conservation Day (14 December)",
+      summary:
+        "Led by the Bureau of Energy Efficiency (BEE) under the Ministry of Power, 14 December promotes energy efficiency and India's clean-energy transition.",
+      keyPoints: [
+        "Observed annually since 1991; BEE was established in 2002 under the Energy Conservation Act, 2001.",
+        "Star Labelling Programme (1 to 5 stars) by BEE helps consumers choose energy-efficient appliances.",
+        "India targets 500 GW of non-fossil fuel power capacity by 2030 and Net Zero emissions by 2070."
+      ],
+      examTip:
+        "BEE operates under the Ministry of Power (Energy Conservation Act, 2001)."
+    },
+    "12-16": {
+      title: "Vijay Diwas — Commemorating India's 1971 War Victory (16 December)",
+      summary:
+        "India observes Vijay Diwas on 16 December to honor the Armed Forces' historic victory in the 1971 war that led to the liberation of Bangladesh.",
+      keyPoints: [
+        "On 16 December 1971, Lt. Gen. A.A.K. Niazi signed the Instrument of Surrender in Dhaka before Lt. Gen. Jagjit Singh Aurora.",
+        "Around 93,000 Pakistani troops surrendered—the largest military surrender since World War II.",
+        "Field Marshal Sam Manekshaw was the Chief of Army Staff during the 1971 war."
+      ],
+      examTip:
+        "Don't confuse Vijay Diwas (16 Dec, 1971 war) with Kargil Vijay Diwas (26 July, 1999 war)."
+    },
+    "12-19": {
+      title: "Goa Liberation Day — Operation Vijay 1961 (19 December)",
+      summary:
+        "19 December celebrates the liberation of Goa, Daman, and Diu from 451 years of Portuguese colonial rule in 1961.",
+      keyPoints: [
+        "The Indian Armed Forces launched Operation Vijay on 18–19 December 1961 to liberate Goa.",
+        "Goa was initially a Union Territory before becoming India's 25th state on 30 May 1987 (56th Constitutional Amendment).",
+        "Goa is India's smallest state by area and is home to the Uniform Civil Code (Portuguese Civil Code)."
+      ],
+      examTip:
+        "Goa Liberation Day = 19 Dec (Operation Vijay, 1961); Goa Statehood Day = 30 May (1987)."
+    },
+    "12-22": {
+      title: "National Mathematics Day — Birth Anniversary of Srinivasa Ramanujan (22 December)",
+      summary:
+        "India celebrates National Mathematics Day on 22 December to honor legendary mathematician Srinivasa Ramanujan (1887–1920).",
+      keyPoints: [
+        "Declared in 2012 on Ramanujan's 125th birth anniversary.",
+        "1729 is famously known as the Hardy–Ramanujan number (smallest number expressible as the sum of two cubes in two different ways: 1³+12³ and 9³+10³).",
+        "Ramanujan made groundbreaking contributions to infinite series, number theory, and continued fractions."
+      ],
+      examTip:
+        "1729 = Hardy–Ramanujan number; National Mathematics Day = 22 December."
+    },
+    "12-23": {
+      title: "Kisan Diwas (National Farmers' Day) — 23 December",
+      summary:
+        "Observed on the birth anniversary of India's 5th Prime Minister, Bharat Ratna Chaudhary Charan Singh, recognizing farmers' role in the economy.",
+      keyPoints: [
+        "Chaudhary Charan Singh championed agrarian reforms, zamindari abolition, and rural welfare.",
+        "He was posthumously conferred the Bharat Ratna in 2024.",
+        "Key farmer schemes: PM-KISAN (₹6,000/year), PM Fasal Bima Yojana (PMFBY), and e-NAM."
+      ],
+      examTip:
+        "23 Dec = Kisan Diwas (Chaudhary Charan Singh); 25 Dec = Good Governance Day (Atal Bihari Vajpayee)."
+    },
+    "12-24": {
+      title: "National Consumer Rights Day (24 December)",
+      summary:
+        "Marks the presidential assent to the Consumer Protection Act on 24 December 1986, later strengthened by the Consumer Protection Act, 2019.",
+      keyPoints: [
+        "The Consumer Protection Act, 2019 established the Central Consumer Protection Authority (CCPA) and covers e-commerce.",
+        "World Consumer Rights Day is observed separately on 15 March.",
+        "India's national consumer awareness slogan is 'Jago Grahak Jago'."
+      ],
+      examTip:
+        "National Consumer Rights Day = 24 Dec; World Consumer Rights Day = 15 March."
+    },
+    "12-25": {
+      title: "Good Governance Day (Sushasan Diwas) — 25 December",
+      summary:
+        "Observed annually on the birth anniversary of former Prime Minister Bharat Ratna Atal Bihari Vajpayee to promote accountable, citizen-centric governance.",
+      keyPoints: [
+        "Initiated in 2014; Atal Bihari Vajpayee received the Bharat Ratna in 2015.",
+        "Major initiatives launched during his tenure include the Golden Quadrilateral highway project, Sarva Shiksha Abhiyan, and Pokhran-II (1998).",
+        "Good Governance Index (GGI) is released by DARPG (Department of Administrative Reforms and Public Grievances)."
+      ],
+      examTip:
+        "Sushasan Diwas = 25 December; Pokhran-II nuclear tests (Operation Shakti) took place in May 1998."
+    },
+    "12-26": {
+      title: "Veer Bal Diwas (26 December)",
+      summary:
+        "Observed across India to honor the supreme courage and martyrdom of Sahibzada Zorawar Singh and Sahibzada Fateh Singh, the younger sons of Guru Gobind Singh Ji.",
+      keyPoints: [
+        "Declared as an annual national observance in 2022.",
+        "Guru Gobind Singh Ji was the 10th Sikh Guru and founded the Khalsa Panth in 1699 at Anandpur Sahib.",
+        "Schools and institutions nationwide hold programs highlighting valor, ethics, and nation-building."
+      ],
+      examTip:
+        "Veer Bal Diwas = 26 December; Khalsa Panth founded in 1699 by Guru Gobind Singh Ji."
+    }
+  };
 
   const RANKS = [
     { name: "Aspirant", icon: "🌱", minXP: 0 },
@@ -102,6 +261,126 @@
     const day = String(now.getDate()).padStart(2, "0");
     return `${year}-${month}-${day}`;
   }
+
+  function formatDisplayDate(d) {
+    return d.toLocaleDateString("en-IN", {
+      day: "numeric",
+      month: "short",
+      year: "numeric"
+    });
+  }
+
+  function seededShuffle(list, seed) {
+    const arr = [...list];
+    let s = seed % 2147483647;
+    if (s <= 0) s += 2147483646;
+    for (let i = arr.length - 1; i > 0; i--) {
+      s = (s * 16807) % 2147483647;
+      const j = s % (i + 1);
+      [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+    return arr;
+  }
+
+  function ensureTodayModule(baseModules) {
+    if (!baseModules.length) return [];
+    const todayISO = getTodayISO();
+    if (baseModules.some((m) => m.date === todayISO)) {
+      return baseModules;
+    }
+
+    const now = new Date();
+    const displayDate = formatDisplayDate(now);
+    const mmdd = todayISO.slice(5); // MM-DD
+    const seed = Number(todayISO.replace(/-/g, "")) || 20261206;
+
+    // Collect deduplicated pools across all stored modules
+    const caPool = [];
+    const caSeen = new Set();
+    const gkPool = [];
+    const gkSeen = new Set();
+    const qPool = [];
+    const qSeen = new Set();
+
+    baseModules.forEach((m) => {
+      (m.currentAffairs || []).forEach((item) => {
+        if (!caSeen.has(item.id)) {
+          caSeen.add(item.id);
+          caPool.push(item);
+        }
+      });
+      (m.staticGK || []).forEach((sec) => {
+        if (!gkSeen.has(sec.id)) {
+          gkSeen.add(sec.id);
+          gkPool.push(sec);
+        }
+      });
+      (m.questions || []).forEach((q) => {
+        if (!qSeen.has(q.id)) {
+          qSeen.add(q.id);
+          qPool.push(q);
+        }
+      });
+    });
+
+    // Build today's Current Affairs (today's Important Day spotlight + unread prioritized + date-seeded rotation)
+    const todayCA = [];
+    const daySpotlight = IMPORTANT_DAYS[mmdd];
+    if (daySpotlight) {
+      todayCA.push({
+        id: `ca-${todayISO.replace(/-/g, "")}-day`,
+        category: "Important Days",
+        title: daySpotlight.title,
+        summary: daySpotlight.summary,
+        keyPoints: daySpotlight.keyPoints,
+        examTip: daySpotlight.examTip
+      });
+    }
+
+    const unreadCA = seededShuffle(
+      caPool.filter((c) => !state.readIds[c.id]),
+      seed
+    );
+    const readCA = seededShuffle(
+      caPool.filter((c) => !!state.readIds[c.id]),
+      seed + 17
+    );
+    const neededCA = 20 - todayCA.length;
+    todayCA.push(...unreadCA.slice(0, neededCA));
+    if (todayCA.length < 20) {
+      todayCA.push(...readCA.slice(0, 20 - todayCA.length));
+    }
+
+    // Build today's 10 Static GK modules (date-seeded rotation)
+    const todayGK = seededShuffle(gkPool, seed + 31).slice(0, 10);
+
+    // Build today's 50 MCQs (missed questions first + date-seeded fresh mix)
+    const wrongIds = new Set(Object.keys(state.wrongQuestions || {}));
+    const priorityQ = seededShuffle(
+      qPool.filter((q) => wrongIds.has(q.id)),
+      seed + 53
+    );
+    const otherQ = seededShuffle(
+      qPool.filter((q) => !wrongIds.has(q.id)),
+      seed + 71
+    );
+    const todayQ = [...priorityQ, ...otherQ].slice(0, 50);
+
+    const todayModule = {
+      date: todayISO,
+      displayDate,
+      theme: daySpotlight
+        ? `${daySpotlight.title.split("—")[0].trim()} · Auto-Refreshed Daily CUET Mix`
+        : "Auto-Refreshed Daily Smart Mix · High-Yield Current Affairs, Static GK & 50 MCQs",
+      currentAffairs: todayCA,
+      staticGK: todayGK,
+      questions: todayQ
+    };
+
+    return [todayModule, ...baseModules];
+  }
+
+  const modules = ensureTodayModule(rawModules);
 
   function currentModule() {
     return modules[currentDayIndex] || modules[0];
