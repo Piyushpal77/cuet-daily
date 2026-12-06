@@ -597,10 +597,23 @@
   }
 
   function updateAudioButtons() {
+    const isPlaying = Boolean(speakingCardId || isListeningAll);
     const listenAllBtn = document.getElementById("listenAllBtn");
     if (listenAllBtn) {
       listenAllBtn.textContent = isListeningAll ? "⏹️ Stop Audio" : "🎧 Listen All";
       listenAllBtn.classList.toggle("speaking", isListeningAll);
+    }
+    const stopAudioBtn = document.getElementById("stopAudioBtn");
+    if (stopAudioBtn) {
+      stopAudioBtn.classList.toggle("hidden", !isPlaying);
+    }
+    const floatingBar = document.getElementById("audioFloatingBar");
+    const floatingTitle = document.getElementById("audioNowPlayingTitle");
+    if (floatingBar) {
+      floatingBar.classList.toggle("hidden", !isPlaying);
+    }
+    if (floatingTitle && speakingItemObj) {
+      floatingTitle.textContent = speakingItemObj.title;
     }
     document.querySelectorAll("[data-listen]").forEach((btn) => {
       const id = btn.dataset.listen;
@@ -2095,6 +2108,21 @@
   const speedValBtn = document.getElementById("speechSpeedVal");
   if (speedValBtn) {
     speedValBtn.addEventListener("click", () => setSpeechRate(1.0));
+  }
+
+  const stopAudioBtn = document.getElementById("stopAudioBtn");
+  if (stopAudioBtn) {
+    stopAudioBtn.addEventListener("click", () => {
+      stopAudio();
+      showToast("⏹️ Voice-over stopped");
+    });
+  }
+  const floatingStopAudioBtn = document.getElementById("floatingStopAudioBtn");
+  if (floatingStopAudioBtn) {
+    floatingStopAudioBtn.addEventListener("click", () => {
+      stopAudio();
+      showToast("⏹️ Voice-over stopped");
+    });
   }
 
   // Boot

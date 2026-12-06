@@ -7,7 +7,7 @@
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
   <title>UG Daily Prep - Current Events &amp; GK</title>
-  <link rel="stylesheet" href="styles.css?v=5" />
+  <link rel="stylesheet" href="styles.css?v=6" />
 </head>
 <body>
   <div class="app-shell">
@@ -69,6 +69,7 @@
               <button id="speechSpeedVal" class="speedo-val" title="Tap to reset to 1.0x">1.0x</button>
             </div>
             <button id="listenAllBtn" class="secondary-btn audio-btn" title="Listen to all filtered news">🎧 Listen All</button>
+            <button id="stopAudioBtn" class="secondary-btn stop-audio-btn hidden" title="Stop voice-over">⏹️ Stop Voice</button>
           </div>
         </div>
         <div class="filter-row" id="caFilters" style="margin-bottom: 14px;"></div>
@@ -141,9 +142,17 @@
     </main>
   </div>
 
+  <div id="audioFloatingBar" class="audio-floating-bar hidden" role="region" aria-label="Now playing voice-over">
+    <div class="audio-floating-info">
+      <span class="audio-pulse">🔊</span>
+      <span id="audioNowPlayingTitle" class="audio-floating-title">Playing voice-over...</span>
+    </div>
+    <button id="floatingStopAudioBtn" class="stop-audio-btn">⏹️ Stop</button>
+  </div>
+
   <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 
   <script src="data/modules.js?v=20261205"></script>
-  <script src="app.js?v=6"></script>
+  <script src="app.js?v=7"></script>
 </body>
 </html>
