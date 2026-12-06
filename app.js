@@ -202,6 +202,8 @@
 
   // Audio Listen Mode state
   let speakingCardId = null;
+  let speakingItemObj = null;
+  let speakingOnFinished = null;
   let listenAllQueue = [];
   let isListeningAll = false;
 
@@ -224,7 +226,8 @@
         xpClaimed: parsed.xpClaimed || {},
         activityLog: parsed.activityLog || {},
         srsCards: parsed.srsCards || {},
-        wrongQuestions: parsed.wrongQuestions || {}
+        wrongQuestions: parsed.wrongQuestions || {},
+        speechRate: typeof parsed.speechRate === "number" ? parsed.speechRate : 1.0
       };
     } catch {
       return cloneDefaultState();
@@ -242,7 +245,8 @@
       xpClaimed: {},
       activityLog: {},
       srsCards: {},
-      wrongQuestions: {}
+      wrongQuestions: {},
+      speechRate: 1.0
     };
   }
 
@@ -467,10 +471,51 @@
   }
 
   // Audio Listen Mode (Web Speech API)
+  function getSpeechRate() {
+    const r = Number(state.speechRate);
+    if (!Number.isFinite(r)) return 1.0;
+    return Math.min(2.0, Math.max(0.5, Math.round(r * 4) / 4));
+  }
+
+  function updateSpeedometerUI() {
+    const rate = getSpeechRate();
+    const slider = document.getElementById("speechSpeedSlider");
+    const valEl = document.getElementById("speechSpeedVal");
+    const arc = document.getElementById("speedoArc");
+    const needle = document.getElementById("speedoNeedle");
+    if (slider) slider.value = String(rate);
+    if (valEl) valEl.textContent = `${rate.toFixed(rate % 0.5 === 0 ? 1 : 2)}x`;
+    const ratio = (rate - 0.5) / 1.5; // 0 to 1
+    if (arc) {
+      const totalLen = 50.26;
+      arc.setAttribute("stroke-dashoffset", String((totalLen * (1 - ratio)).toFixed(2)));
+    }
+    if (needle) {
+      const deg = -80 + ratio * 160;
+      needle.setAttribute("transform", `rotate(${deg.toFixed(1)} 20 20)`);
+    }
+  }
+
+  function setSpeechRate(newRate) {
+    const clamped = Math.min(2.0, Math.max(0.5, Math.round(Number(newRate) * 4) / 4));
+    state.speechRate = clamped;
+    saveState();
+    updateSpeedometerUI();
+    showToast(`🏎️ Speech speed set to ${clamped.toFixed(clamped % 0.5 === 0 ? 1 : 2)}x`);
+    // If currently speaking, seamlessly restart current item at new speed
+    if (speakingCardId && speakingItemObj) {
+      const item = speakingItemObj;
+      const cb = speakingOnFinished;
+      speakSingleItem(item, cb);
+    }
+  }
+
   function stopAudio() {
     isListeningAll = false;
     listenAllQueue = [];
     speakingCardId = null;
+    speakingItemObj = null;
+    speakingOnFinished = null;
     if ("speechSynthesis" in window) {
       window.speechSynthesis.cancel();
     }
@@ -502,19 +547,25 @@
     const voice = pickIndianVoice();
     if (voice) utter.voice = voice;
     utter.lang = "en-IN";
-    utter.rate = 0.98;
+    utter.rate = getSpeechRate();
     speakingCardId = item.id;
+    speakingItemObj = item;
+    speakingOnFinished = onFinished || null;
     updateAudioButtons();
 
     utter.onend = () => {
       if (speakingCardId === item.id) {
         speakingCardId = null;
+        speakingItemObj = null;
+        speakingOnFinished = null;
         updateAudioButtons();
         if (typeof onFinished === "function") onFinished();
       }
     };
     utter.onerror = () => {
       speakingCardId = null;
+      speakingItemObj = null;
+      speakingOnFinished = null;
       isListeningAll = false;
       updateAudioButtons();
     };
@@ -2028,8 +2079,27 @@
     });
   }
 
+  // Speech Speedometer controls
+  const speedSlider = document.getElementById("speechSpeedSlider");
+  if (speedSlider) {
+    speedSlider.addEventListener("input", (e) => setSpeechRate(e.target.value));
+  }
+  const speedDownBtn = document.getElementById("speedDownBtn");
+  if (speedDownBtn) {
+    speedDownBtn.addEventListener("click", () => setSpeechRate(getSpeechRate() - 0.25));
+  }
+  const speedUpBtn = document.getElementById("speedUpBtn");
+  if (speedUpBtn) {
+    speedUpBtn.addEventListener("click", () => setSpeechRate(getSpeechRate() + 0.25));
+  }
+  const speedValBtn = document.getElementById("speechSpeedVal");
+  if (speedValBtn) {
+    speedValBtn.addEventListener("click", () => setSpeechRate(1.0));
+  }
+
   // Boot
   applyTheme();
+  updateSpeedometerUI();
   renderTodayDate();
   initDaySelect();
   initTabs();

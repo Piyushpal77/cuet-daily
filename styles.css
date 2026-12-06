@@ -937,3 +937,74 @@ body.dark .lg-box.answered-review, body.dark .palette-dot.cbt-answered-review {
     gap: 10px 18px;
   }
 }
+
+
+/* === Audio Speedometer Control === */
+.ca-header-actions {
+  flex-wrap: wrap;
+}
+
+.speedometer-box {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 5px 10px;
+  box-shadow: var(--shadow);
+}
+
+.speedo-gauge {
+  width: 30px;
+  height: 18px;
+  flex-shrink: 0;
+  color: var(--muted);
+}
+
+.speedo-step {
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  font-weight: 800;
+  font-size: 0.9rem;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.speedo-step:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+#speechSpeedSlider {
+  width: 78px;
+  accent-color: var(--primary);
+  cursor: pointer;
+  margin: 0;
+}
+
+.speedo-val {
+  border: none;
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-size: 0.78rem;
+  font-weight: 800;
+  padding: 3px 8px;
+  border-radius: 999px;
+  min-width: 46px;
+  text-align: center;
+  cursor: pointer;
+}
+
+@media (max-width: 480px) {
+  #speechSpeedSlider {
+    width: 60px;
+  }
+}

@@ -7,7 +7,7 @@
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
   <title>UG Daily Prep - Current Events &amp; GK</title>
-  <link rel="stylesheet" href="styles.css?v=4" />
+  <link rel="stylesheet" href="styles.css?v=5" />
 </head>
 <body>
   <div class="app-shell">
@@ -56,6 +56,18 @@
             <p class="muted" id="caSubtitle">Curated for CUET-UG General Aptitude Test</p>
           </div>
           <div class="ca-header-actions">
+            <div class="speedometer-box" title="Control speech speed (0.5x – 2.0x)">
+              <svg class="speedo-gauge" viewBox="0 0 40 24" aria-hidden="true">
+                <path d="M4 20 A16 16 0 0 1 36 20" fill="none" stroke="currentColor" stroke-width="3" opacity="0.2" stroke-linecap="round"/>
+                <path id="speedoArc" d="M4 20 A16 16 0 0 1 36 20" fill="none" stroke="var(--primary)" stroke-width="3" stroke-linecap="round" stroke-dasharray="50.26" stroke-dashoffset="33.5"/>
+                <line id="speedoNeedle" x1="20" y1="20" x2="20" y2="7" stroke="var(--danger)" stroke-width="2" stroke-linecap="round" transform="rotate(-27 20 20)"/>
+                <circle cx="20" cy="20" r="2.2" fill="var(--text)"/>
+              </svg>
+              <button id="speedDownBtn" class="speedo-step" aria-label="Decrease speech speed">−</button>
+              <input id="speechSpeedSlider" type="range" min="0.5" max="2" step="0.25" value="1" aria-label="Speech speed" />
+              <button id="speedUpBtn" class="speedo-step" aria-label="Increase speech speed">+</button>
+              <button id="speechSpeedVal" class="speedo-val" title="Tap to reset to 1.0x">1.0x</button>
+            </div>
             <button id="listenAllBtn" class="secondary-btn audio-btn" title="Listen to all filtered news">🎧 Listen All</button>
           </div>
         </div>
@@ -132,6 +144,6 @@
   <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 
   <script src="data/modules.js?v=20261205"></script>
-  <script src="app.js?v=5"></script>
+  <script src="app.js?v=6"></script>
 </body>
 </html>
